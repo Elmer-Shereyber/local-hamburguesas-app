@@ -1,11 +1,14 @@
+// Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
+// publicada NO importa estos módulos: ver «Correspondencia con el código desplegado»
+// en Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md.
 import { describe, expect, it } from 'vitest';
 import {
   emailOperativo,
   passwordOperativaValida,
   puedeCrearRol,
   usuarioOperativoValido
-} from '../public/shared/admin-rules.js';
-import { puedeRecuperarPassword } from '../public/shared/auth-rules.js';
+} from '../../public/shared/admin-rules.js';
+import { puedeRecuperarPassword } from '../../public/shared/auth-rules.js';
 
 describe('HU-10 Gestionar usuarios', () => {
   it('CP-HU10-01 | CA01 permite como máximo una cuenta por rol', () => {

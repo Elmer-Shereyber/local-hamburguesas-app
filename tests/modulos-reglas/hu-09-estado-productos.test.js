@@ -1,10 +1,13 @@
+// Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
+// publicada NO importa estos módulos: ver «Correspondencia con el código desplegado»
+// en Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md.
 import { describe, expect, it } from 'vitest';
 import {
   avanzarProducto,
   iniciarPreparacionGeneral,
   puedeIniciarPreparacionGeneral,
   siguienteEstadoProducto
-} from '../public/shared/cocina-rules.js';
+} from '../../public/shared/cocina-rules.js';
 
 describe('HU-09 Actualizar estado de productos', () => {
   it('CP-HU09-01 | CA01 aplica ciclo completo a productos con preparación', () => {

@@ -1,8 +1,11 @@
+// Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
+// publicada NO importa estos módulos: ver «Correspondencia con el código desplegado»
+// en Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md.
 import { describe, expect, it } from 'vitest';
 import {
   clasificarNotaCredito,
   validarProcesamientoDevolucion
-} from '../public/shared/incidencia-rules.js';
+} from '../../public/shared/incidencia-rules.js';
 
 const destino = { telefono: '987654321', titular: 'Cliente' };
 

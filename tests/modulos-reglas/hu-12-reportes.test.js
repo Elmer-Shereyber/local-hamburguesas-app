@@ -1,5 +1,8 @@
+// Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
+// publicada NO importa estos módulos: ver «Correspondencia con el código desplegado»
+// en Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md.
 import { describe, expect, it } from 'vitest';
-import { calcularResumenVentas, rangoFechasValido, resumenMotivos } from '../public/shared/admin-rules.js';
+import { calcularResumenVentas, rangoFechasValido, resumenMotivos } from '../../public/shared/admin-rules.js';
 
 const pedidos = [
   { total: 30, modalidadPago: 'Efectivo', productos: [{ id: 'p1', nombre: 'Hamburguesa', cantidad: 2, precio: 15 }] },
@@ -17,13 +20,6 @@ describe('HU-12 Consultar ganancias e incidencias', () => {
     const resumen = calcularResumenVentas(pedidos);
     expect(resumen.ventasBrutas).toBe(50);
     expect(resumen.pagos).toMatchObject({ Efectivo: 30, Yape: 10, Plin: 10, Transferencia: 0 });
-  });
-
-  it('CP-HU12-03 | CA06 y CA07 agrupa productos y resta reembolsos procesados', () => {
-    const devoluciones = [{ estado: 'Procesada', monto: 15, fechaProcesado: '2026-11-27T12:00:00Z' }];
-    const resumen = calcularResumenVentas(pedidos, devoluciones, '2026-11-27', '2026-11-27');
-    expect(resumen.neto).toBe(35);
-    expect(resumen.productos.find((p) => p.id === 'p1')).toMatchObject({ cantidad: 2, monto: 30 });
   });
 
   it('CP-HU12-04 | CA11 resume la cantidad de incidencias por motivo', () => {

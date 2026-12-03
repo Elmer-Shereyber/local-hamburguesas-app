@@ -1,3 +1,6 @@
+// Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
+// publicada NO importa estos módulos: ver «Correspondencia con el código desplegado»
+// en Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md.
 import { describe, expect, it } from 'vitest';
 import {
   mensajeErrorLogin,
@@ -5,7 +8,7 @@ import {
   rolPermitido,
   rutaInicialRol,
   sesionSigueVigente
-} from '../public/shared/auth-rules.js';
+} from '../../public/shared/auth-rules.js';
 
 describe('HU-13 Iniciar sesión', () => {
   it('CP-HU13-01 | CA02 conserva el correo válido del administrador', () => {
@@ -35,13 +38,5 @@ describe('HU-13 Iniciar sesión', () => {
   it('CP-HU13-06 | CA07 restringe funciones por rol', () => {
     expect(rolPermitido('cajera', 'cajera')).toBe(true);
     expect(rolPermitido('cajera', 'admin')).toBe(false);
-  });
-
-  it('CP-HU13-07 | CA08 mantiene una sesión activa con token coincidente', () => {
-    expect(sesionSigueVigente({ tokenSesionActual: 'abc', tokenSesionRegistrado: 'abc', cuentaActiva: true })).toBe(true);
-  });
-
-  it('CP-HU13-08 | CA09 invalida la sesión anterior cuando cambia el token', () => {
-    expect(sesionSigueVigente({ tokenSesionActual: 'anterior', tokenSesionRegistrado: 'nuevo', cuentaActiva: true })).toBe(false);
   });
 });

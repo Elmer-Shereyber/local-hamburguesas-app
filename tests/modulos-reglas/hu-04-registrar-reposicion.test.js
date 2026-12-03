@@ -1,3 +1,6 @@
+// Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
+// publicada NO importa estos módulos: ver «Correspondencia con el código desplegado»
+// en Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md.
 import { describe, expect, it } from 'vitest';
 import {
   cantidadReclamoValida,
@@ -5,7 +8,7 @@ import {
   puedeRegistrarIncidencia,
   puedeReponerProducto,
   unidadesReclamables
-} from '../public/shared/incidencia-rules.js';
+} from '../../public/shared/incidencia-rules.js';
 
 const producto = { id: 'p1', nombre: 'Hamburguesa', cantidad: 3, unidadesRepuestas: 1, unidadesDevueltas: 0 };
 

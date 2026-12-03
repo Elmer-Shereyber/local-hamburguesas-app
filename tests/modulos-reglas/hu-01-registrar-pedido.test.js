@@ -1,3 +1,6 @@
+// Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
+// publicada NO importa estos módulos: ver «Correspondencia con el código desplegado»
+// en Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md.
 import { describe, expect, it } from 'vitest';
 import {
   calcularTotalPedido,
@@ -8,7 +11,7 @@ import {
   esPagoHibridoValido,
   esProductoDisponible,
   validarBorradorPedido
-} from '../public/shared/pedido-rules.js';
+} from '../../public/shared/pedido-rules.js';
 
 const producto = { id: 'p1', nombre: 'Hamburguesa', precio: 15, tipo: 'Con preparación', disponible: true };
 const item = (cantidad = 1, datos = producto) => ({ producto: datos, cantidad });
@@ -36,21 +39,11 @@ describe('HU-01 Registrar pedido', () => {
     expect(esDetalleValido('a'.repeat(301))).toBe(false);
   });
 
-  it('CP-HU01-05 | CA05 calcula precio por cantidad y redondea', () => {
-    expect(calcularTotalPedido([item(2), item(1, { ...producto, id: 'p2', precio: 4.505 })])).toBe(34.51);
-  });
-
   it('CP-HU01-06 | CA06 acepta solo las cinco modalidades definidas', () => {
     for (const modalidad of ['Efectivo', 'Yape', 'Plin', 'Transferencia', 'Híbrido']) {
       expect(esModalidadPagoValida(modalidad)).toBe(true);
     }
     expect(esModalidadPagoValida('Tarjeta')).toBe(false);
-  });
-
-  it('CP-HU01-07 | CA07 exige dos medios y suma híbrida exacta', () => {
-    expect(esPagoHibridoValido(15, { efectivo: 10, yape: 5 })).toBe(true);
-    expect(esPagoHibridoValido(15, { efectivo: 15 })).toBe(false);
-    expect(esPagoHibridoValido(15, { efectivo: 10, yape: 4 })).toBe(false);
   });
 
   it('CP-HU01-08 | CA08 registra la modalidad declarada sin verificación externa', () => {

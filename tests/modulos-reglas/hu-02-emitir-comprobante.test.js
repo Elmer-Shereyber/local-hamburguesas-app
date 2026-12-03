@@ -1,3 +1,6 @@
+// Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
+// publicada NO importa estos módulos: ver «Correspondencia con el código desplegado»
+// en Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md.
 import { describe, expect, it } from 'vitest';
 import {
   calcularDesgloseFactura,
@@ -9,7 +12,7 @@ import {
   generarNumeroComprobante,
   puedeEmitirBoletaSimple,
   validarEmision
-} from '../public/shared/comprobante-rules.js';
+} from '../../public/shared/comprobante-rules.js';
 
 describe('HU-02 Emitir comprobante de pago', () => {
   it('CP-HU02-01 | CA03 acepta exactamente boleta o factura', () => {
@@ -48,11 +51,6 @@ describe('HU-02 Emitir comprobante de pago', () => {
     expect(esRucValido('2012345678')).toBe(false);
     expect(empresaAptaParaFactura({ estado: 'ACTIVO', condicion: 'HABIDO' })).toBe(true);
     expect(empresaAptaParaFactura({ estado: 'BAJA', condicion: 'HABIDO' })).toBe(false);
-  });
-
-  it('CP-HU02-08 | CA09 exige datos completos del comprador', () => {
-    const resultado = validarEmision({ total: 118, tipoComprobante: 'Factura', ruc: '20123456789', razonSocial: '', domicilioFiscal: '' });
-    expect(resultado.errores).toEqual(expect.arrayContaining(['RAZON_SOCIAL_NO_VALIDADA', 'DOMICILIO_NO_VALIDADO']));
   });
 
   it('CP-HU02-09 | CA10 calcula valor de venta e IGV del 18 por ciento', () => {

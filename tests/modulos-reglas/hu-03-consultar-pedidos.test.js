@@ -1,3 +1,6 @@
+// Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
+// publicada NO importa estos módulos: ver «Correspondencia con el código desplegado»
+// en Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md.
 import { describe, expect, it } from 'vitest';
 import {
   accionesIncidenciaPermitidas,
@@ -7,7 +10,7 @@ import {
   indicadorIncidencia,
   pedidosRecientes,
   puedeConfirmarEntrega
-} from '../public/shared/consulta-pedidos-rules.js';
+} from '../../public/shared/consulta-pedidos-rules.js';
 
 describe('HU-03 Consultar pedidos', () => {
   it('CP-HU03-01 | CA01 devuelve como máximo los diez pedidos más recientes', () => {
