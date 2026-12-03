@@ -1,0 +1,135 @@
+
+ RUN  v5.1.2 /home/claude/local-hamburguesas-app
+
+ ✓ tests/codigo-real/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios · código real > CP-HU10-07 | CA01 solo se gestionan cuentas de Cajera y Cocina 3ms
+ ✓ tests/codigo-real/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios · código real > CP-HU10-08 | CA01 no permite una segunda cuenta para el mismo rol 1ms
+ ✓ tests/codigo-real/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios · código real > CP-HU10-09 | CA03 valida el formato del usuario: 4 a 20 letras o números 2ms
+ ✓ tests/codigo-real/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios · código real > CP-HU10-10 | CA03 exige una contraseña de al menos 6 caracteres 1ms
+ ✓ tests/codigo-real/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios · código real > CP-HU10-11 | CA04 no permite un usuario que ya usa otra cuenta activa 1ms
+ ✓ tests/codigo-real/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios · código real > CP-HU10-12 | CA05 crea la credencial con el dominio corporativo @burger.local 1ms
+ ✓ tests/codigo-real/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios · código real > CP-HU10-13 | CA06 eliminar la cuenta purga Firestore y Authentication y libera el rol 1ms
+ ✓ tests/codigo-real/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión · código real > CP-HU13-09 | CA02 el administrador inicia sesión con su correo 4ms
+ ✓ tests/codigo-real/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión · código real > CP-HU13-10 | CA03 cajera ingresa solo con su usuario o con el dominio corporativo 1ms
+ ✓ tests/codigo-real/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión · código real > CP-HU13-11 | CA04 credenciales incorrectas o vacías dan el mismo mensaje genérico 2ms
+ ✓ tests/codigo-real/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión · código real > CP-HU13-12 | CA05 una cuenta operativa no creada por el administrador se trata como inválida 1ms
+ ✓ tests/codigo-real/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión · código real > CP-HU13-13 | CA06 redirige a la pantalla principal de cada rol 0ms
+ ✓ tests/codigo-real/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión · código real > CP-HU13-14 | CA01 el rol se deduce de la credencial, sin pedir seleccionarlo 0ms
+ ✓ tests/codigo-real/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión · código real > CP-HU13-15 | CA08 tras iniciar sesión el rol queda guardado para la sesión 0ms
+ ✓ tests/modulos-reglas/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago > CP-HU02-01 | CA03 acepta exactamente boleta o factura 2ms
+ ✓ tests/modulos-reglas/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago > CP-HU02-02 | CA04 valida las dos variantes de boleta 0ms
+ ✓ tests/modulos-reglas/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago > CP-HU02-03 | CA05 y CA06 aplican el límite exacto de S/ 700 0ms
+ ✓ tests/modulos-reglas/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago > CP-HU02-04 | CA07 acepta DNI de ocho dígitos y rechaza formatos inválidos 0ms
+ ✓ tests/modulos-reglas/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago > CP-HU02-05 | CA07 exige DNI y nombre validados 1ms
+ ✓ tests/modulos-reglas/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago > CP-HU02-06 | CA05 crea una boleta simple sin datos del cliente 0ms
+ ✓ tests/modulos-reglas/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago > CP-HU02-07 | CA09 acepta RUC de once dígitos y empresa activa y habida 0ms
+ ✓ tests/modulos-reglas/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago > CP-HU02-09 | CA10 calcula valor de venta e IGV del 18 por ciento 0ms
+ ✓ tests/modulos-reglas/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago > CP-HU02-10 | CA12 genera serie y correlativo automático 1ms
+ ✓ tests/codigo-real/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos · código real > CP-HU11-06 | CA01 exige nombre y precio positivo 3ms
+ ✓ tests/codigo-real/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos · código real > CP-HU11-07 | CA01 y CA03 crea el producto con su tipo y Disponible por defecto 2ms
+ ✓ tests/codigo-real/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos · código real > CP-HU11-08 | CA02 rechaza un nombre existente sin distinguir mayúsculas ni espacios al inicio o final 0ms
+ ✓ tests/codigo-real/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos · código real > CP-HU11-09 | CA04 modifica nombre y precio sin cambiar el identificador 1ms
+ ✓ tests/codigo-real/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos · código real > CP-HU11-10 | CA04 al modificar aplica la misma validación de nombre único 1ms
+ ✓ tests/codigo-real/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos · código real > CP-HU11-11 | CA05 el tipo no cambia al modificar el producto 0ms
+ ✓ tests/codigo-real/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos · código real > CP-HU11-12 | CA08 eliminar un producto no modifica los pedidos registrados 0ms
+ ✓ tests/codigo-real/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos · código real > CP-HU11-13 | CA01 normalizarTipo reconoce los dos tipos sin importar mayúsculas ni tildes 0ms
+ ✓ tests/codigo-real/hu-08-pedidos-cocina.test.js > HU-08 Visualizar pedidos en cocina · código real > CP-HU08-04 | CA01 y CA09 la cola muestra Pendiente, En preparación y Listo, sin Entregados 5ms
+ ✓ tests/codigo-real/hu-08-pedidos-cocina.test.js > HU-08 Visualizar pedidos en cocina · código real > CP-HU08-05 | CA03 antes de los pendientes van las reposiciones, por hora de registro 1ms
+ ✓ tests/codigo-real/hu-08-pedidos-cocina.test.js > HU-08 Visualizar pedidos en cocina · código real > CP-HU08-06 | CA04 una reposición nueva no desplaza a los pedidos En preparación 0ms
+ ✓ tests/codigo-real/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución · código real > CP-HU06-07 | CA06 la solicitud pasa de Solicitada a Procesada con fecha de registro 4ms
+ ✓ tests/codigo-real/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución · código real > CP-HU06-08 | CA11 devolución total de boleta genera nota de crédito BC01 con código 06 2ms
+ ✓ tests/codigo-real/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución · código real > CP-HU06-09 | CA11 devolución parcial de factura genera nota de crédito FC01 con código 07 0ms
+ ✓ tests/codigo-real/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución · código real > CP-HU06-10 | CA10 una devolución procesada no puede procesarse otra vez 2ms
+ ✓ tests/codigo-real/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución · código real > CP-HU06-11 | CA07 registra el canal real corregido y conserva los datos originales de caja 1ms
+ ✓ tests/codigo-real/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución · código real > CP-HU06-12 | CA08 el pedido asociado queda como Devolución procesada 0ms
+ ✓ tests/modulos-reglas/hu-01-registrar-pedido.test.js > HU-01 Registrar pedido > CP-HU01-01 | CA01 permite disponibles y rechaza no disponibles 2ms
+ ✓ tests/modulos-reglas/hu-01-registrar-pedido.test.js > HU-01 Registrar pedido > CP-HU01-02 | CA02 rechaza un pedido sin productos 1ms
+ ✓ tests/modulos-reglas/hu-01-registrar-pedido.test.js > HU-01 Registrar pedido > CP-HU01-03 | CA03 acepta cantidades 1 y 10, pero rechaza 0 y 11 0ms
+ ✓ tests/modulos-reglas/hu-01-registrar-pedido.test.js > HU-01 Registrar pedido > CP-HU01-04 | CA04 acepta detalle opcional hasta 300 caracteres 0ms
+ ✓ tests/modulos-reglas/hu-01-registrar-pedido.test.js > HU-01 Registrar pedido > CP-HU01-06 | CA06 acepta solo las cinco modalidades definidas 0ms
+ ✓ tests/modulos-reglas/hu-01-registrar-pedido.test.js > HU-01 Registrar pedido > CP-HU01-08 | CA08 registra la modalidad declarada sin verificación externa 1ms
+ ✓ tests/modulos-reglas/hu-01-registrar-pedido.test.js > HU-01 Registrar pedido > CP-HU01-09 | CA09 rechaza campos obligatorios incompletos 0ms
+ ✓ tests/modulos-reglas/hu-01-registrar-pedido.test.js > HU-01 Registrar pedido > CP-HU01-10 | CA10 crea el borrador con total, pago y estado inicial 2ms
+ ✓ tests/codigo-real/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos · código real > CP-HU03-11 | CA05 calculateOrderState calcula el estado general 3ms
+ ✓ tests/codigo-real/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos · código real > CP-HU03-12 | CA03 onPedidosDelDia entrega solo los pedidos del día actual 4ms
+ ✓ tests/codigo-real/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos · código real > CP-HU03-13 | CA08 confirmarEntregaPedido cambia el pedido a Entregado 1ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-01 | CA01 devuelve como máximo los diez pedidos más recientes 3ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-02 | CA02 filtra por comprobante o código 1ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-03 | CA03 distingue pedidos del día actual 1ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-04 | CA05 calcula los estados generales 1ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-05 | CA06 y CA08 solo permiten entregar un pedido listo 0ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-06 | CA10 prioriza el indicador de devolución procesada 0ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-07 | CA11 solo habilita incidencias en pedidos entregados 0ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-08 | CA11 impide una segunda reposición 0ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-09 | CA12 conserva el estado entregado al mostrar una incidencia 1ms
+ ✓ tests/modulos-reglas/hu-03-consultar-pedidos.test.js > HU-03 Consultar pedidos > CP-HU03-10 | CA15 cierra las acciones después de una solución inicial 0ms
+ ✓ tests/modulos-reglas/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución > CP-HU05-01 | CA01 limita la cantidad a las unidades reclamables 2ms
+ ✓ tests/modulos-reglas/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución > CP-HU05-02 | CA03 calcula automáticamente el monto 0ms
+ ✓ tests/modulos-reglas/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución > CP-HU05-03 | CA04 rechaza modalidades distintas de Yape, Plin o Transferencia 0ms
+ ✓ tests/modulos-reglas/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución > CP-HU05-04 | CA05 valida teléfono de billetera 1ms
+ ✓ tests/modulos-reglas/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución > CP-HU05-05 | CA05 valida cuenta o CCI para transferencia 1ms
+ ✓ tests/modulos-reglas/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución > CP-HU05-06 | CA06 exige datos de contacto completos 1ms
+ ✓ tests/modulos-reglas/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución > CP-HU05-07 | CA07 acepta una solicitud completa 1ms
+ ✓ tests/codigo-real/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago · código real > CP-HU02-11 | CA12 incrementCorrelativo genera el siguiente número de cada serie 3ms
+ ✓ tests/codigo-real/hu-02-emitir-comprobante.test.js > HU-02 Emitir comprobante de pago · código real > CP-HU02-12 | CA10 numeroALetras expresa el importe en letras 1ms
+ ✓ tests/codigo-real/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición · código real > CP-HU04-08 | CA06 y CA07 crea un pedido de reposición sin costo, vinculado y Pendiente 3ms
+ ✓ tests/codigo-real/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición · código real > CP-HU04-09 | CA10 el pedido de reposición contiene solo los productos de reemplazo 1ms
+ ✓ tests/codigo-real/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición · código real > CP-HU04-10 | CA09 marca el pedido original sin cambiar su estado general 1ms
+ ✓ tests/modulos-reglas/hu-12-reportes.test.js > HU-12 Consultar ganancias e incidencias > CP-HU12-01 | CA01 valida rangos cronológicos 2ms
+ ✓ tests/modulos-reglas/hu-12-reportes.test.js > HU-12 Consultar ganancias e incidencias > CP-HU12-02 | CA04 y CA05 calcula ventas y modalidades, excluyendo el costo de reposición 1ms
+ ✓ tests/modulos-reglas/hu-12-reportes.test.js > HU-12 Consultar ganancias e incidencias > CP-HU12-04 | CA11 resume la cantidad de incidencias por motivo 0ms
+ ✓ tests/modulos-reglas/hu-09-estado-productos.test.js > HU-09 Actualizar estado de productos > CP-HU09-01 | CA01 aplica ciclo completo a productos con preparación 3ms
+ ✓ tests/modulos-reglas/hu-09-estado-productos.test.js > HU-09 Actualizar estado de productos > CP-HU09-02 | CA01 envía servicios inmediatos directamente a Listo 0ms
+ ✓ tests/modulos-reglas/hu-09-estado-productos.test.js > HU-09 Actualizar estado de productos > CP-HU09-03 | CA02 impide saltar o retroceder estados 1ms
+ ✓ tests/modulos-reglas/hu-09-estado-productos.test.js > HU-09 Actualizar estado de productos > CP-HU09-04 | CA04 habilita acción general solo al inicio 0ms
+ ✓ tests/modulos-reglas/hu-09-estado-productos.test.js > HU-09 Actualizar estado de productos > CP-HU09-05 | CA04 inicia preparados sin afectar servicios inmediatos 1ms
+ ✓ tests/modulos-reglas/hu-09-estado-productos.test.js > HU-09 Actualizar estado de productos > CP-HU09-06 | CA09 mantiene un producto listo sin retroceso 1ms
+ ✓ tests/modulos-reglas/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios > CP-HU10-01 | CA01 permite como máximo una cuenta por rol 2ms
+ ✓ tests/modulos-reglas/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios > CP-HU10-02 | CA03 acepta usuarios de 4 a 20 caracteres alfanuméricos 0ms
+ ✓ tests/modulos-reglas/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios > CP-HU10-03 | CA03 rechaza longitud, espacios y caracteres especiales 0ms
+ ✓ tests/modulos-reglas/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios > CP-HU10-04 | CA03 exige contraseña mínima de seis caracteres 0ms
+ ✓ tests/modulos-reglas/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios > CP-HU10-05 | CA05 genera el correo corporativo 0ms
+ ✓ tests/modulos-reglas/hu-10-gestionar-usuarios.test.js > HU-10 Gestionar usuarios > CP-HU10-06 | CA09 rechaza recuperación propia para usuario operativo 0ms
+ ✓ tests/modulos-reglas/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión > CP-HU13-01 | CA02 conserva el correo válido del administrador 3ms
+ ✓ tests/modulos-reglas/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión > CP-HU13-02 | CA03 normaliza usuario operativo al dominio corporativo 1ms
+ ✓ tests/modulos-reglas/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión > CP-HU13-03 | CA04 rechaza identificador vacío o inválido 0ms
+ ✓ tests/modulos-reglas/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión > CP-HU13-04 | CA04 y CA05 usan un mensaje genérico 0ms
+ ✓ tests/modulos-reglas/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión > CP-HU13-05 | CA06 redirige cada rol a su pantalla 0ms
+ ✓ tests/modulos-reglas/hu-13-iniciar-sesion.test.js > HU-13 Iniciar sesión > CP-HU13-06 | CA07 restringe funciones por rol 0ms
+ ✓ tests/modulos-reglas/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución > CP-HU06-01 | CA03 acepta comprobante adjunto y destino válido 2ms
+ ✓ tests/modulos-reglas/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución > CP-HU06-02 | CA04 rechaza procesamiento sin comprobante 1ms
+ ✓ tests/modulos-reglas/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución > CP-HU06-03 | CA07 valida el destino corregido 0ms
+ ✓ tests/modulos-reglas/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución > CP-HU06-04 | CA10 impide reprocesar una devolución 0ms
+ ✓ tests/modulos-reglas/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución > CP-HU06-05 | CA11 clasifica devolución total con código 06 1ms
+ ✓ tests/modulos-reglas/hu-06-procesar-devolucion.test.js > HU-06 Procesar devolución > CP-HU06-06 | CA11 clasifica devolución parcial con código 07 0ms
+ ✓ tests/codigo-real/hu-14-cerrar-sesion.test.js > HU-14 Cerrar sesión · código real > CP-HU14-03 | CA02 cierra la sesión de inmediato y vuelve al inicio de sesión 2ms
+ ✓ tests/codigo-real/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución · código real > CP-HU05-08 | CA07 registra la solicitud vinculada en estado Solicitada 3ms
+ ✓ tests/codigo-real/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución · código real > CP-HU05-09 | CA08 marca el pedido como Devolución solicitada sin cambiar su estado general 1ms
+ ✓ tests/codigo-real/hu-05-solicitar-devolucion.test.js > HU-05 Solicitar devolución · código real > CP-HU05-10 | CA10 una devolución sobre una reposición también cierra el pedido original 1ms
+ ✓ tests/modulos-reglas/hu-15-recuperar-password.test.js > HU-15 Recuperar contraseña > CP-HU15-01 | CA01 permite mostrar recuperación al correo del administrador 2ms
+ ✓ tests/codigo-real/hu-12-reportes.test.js > HU-12 Consultar ganancias e incidencias · código real > CP-HU12-05 | CA01 getPedidosRango incluye los días límite y excluye los de fuera del rango 3ms
+ ✓ tests/codigo-real/hu-12-reportes.test.js > HU-12 Consultar ganancias e incidencias · código real > CP-HU12-06 | CA07 una devolución pagada dentro del rango se incluye aunque se haya solicitado antes 1ms
+ ✓ tests/codigo-real/hu-07-disponibilidad.test.js > HU-07 Gestionar disponibilidad · código real > CP-HU07-03 | CA02 updateProductoDisponibilidad cambia solo la disponibilidad 3ms
+ ✓ tests/codigo-real/hu-07-disponibilidad.test.js > HU-07 Gestionar disponibilidad · código real > CP-HU07-04 | CA04 marcar No disponible no modifica los pedidos registrados 1ms
+ ✓ tests/modulos-reglas/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición > CP-HU04-01 | CA01 exige pedido entregado 3ms
+ ✓ tests/modulos-reglas/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición > CP-HU04-02 | CA01 descuenta unidades ya atendidas 1ms
+ ✓ tests/modulos-reglas/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición > CP-HU04-03 | CA02 valida motivo fijo y observación para Otro 1ms
+ ✓ tests/modulos-reglas/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición > CP-HU04-04 | CA02 limita la observación a 250 caracteres 0ms
+ ✓ tests/modulos-reglas/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición > CP-HU04-05 | CA03 permite únicamente el mismo producto disponible 1ms
+ ✓ tests/modulos-reglas/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición > CP-HU04-06 | CA04 rechaza el producto original no disponible 0ms
+ ✓ tests/modulos-reglas/hu-04-registrar-reposicion.test.js > HU-04 Registrar reposición > CP-HU04-07 | CA01 rechaza una cantidad de reposición igual a cero 0ms
+ ✓ tests/modulos-reglas/hu-08-pedidos-cocina.test.js > HU-08 Visualizar pedidos en cocina > CP-HU08-01 | CA01 muestra pendientes, en preparación y listos, no entregados 2ms
+ ✓ tests/modulos-reglas/hu-08-pedidos-cocina.test.js > HU-08 Visualizar pedidos en cocina > CP-HU08-02 | CA03 prioriza en preparación, reposición y pendiente 1ms
+ ✓ tests/modulos-reglas/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos > CP-HU11-01 | CA01 acepta nombre, precio positivo y tipo permitido 2ms
+ ✓ tests/modulos-reglas/hu-11-gestionar-productos.test.js > HU-11 Gestionar productos > CP-HU11-04 | CA04 permite editar el mismo producto 0ms
+ ✓ tests/modulos-reglas/hu-07-disponibilidad.test.js > HU-07 Gestionar disponibilidad de productos > CP-HU07-01 | CA02 alterna de disponible a no disponible 4ms
+ ✓ tests/codigo-real/hu-09-estado-productos.test.js > HU-09 Actualizar estado de productos · código real > CP-HU09-07 | CA06 el estado general se recalcula al cambiar el estado de un producto 2ms
+
+ Test Files  27 passed (27)
+      Tests  122 passed (122)
+   Start at  11:15:44
+   Duration  4.04s (import 28%, tests 23%, setup 21%, worker 15%, transform 12%, environment 1%)
+
+    Isolate  27 workers spawned · ~112ms startup each (spawn + environment, per file)
+             at least ~2.91s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to Documentacion/evidencias/unitarias/vitest-resultados.json

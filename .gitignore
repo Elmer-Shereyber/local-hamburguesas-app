@@ -27,3 +27,6 @@ playwright-report/
 .firebase/
 firestore-debug.log
 ui-debug.log
+
+# Evidencia de ejecución de pruebas (sí se versiona)
+!Documentacion/evidencias/**/*.log
