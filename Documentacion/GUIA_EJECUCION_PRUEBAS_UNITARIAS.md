@@ -6,14 +6,45 @@ Esta guía documenta cómo se seleccionaron los datos de prueba, qué comprueba 
 
 ## Requisitos
 
-- Node.js 24 o compatible.
-- npm 11 o compatible.
-- Repositorio ubicado en la rama `pruebas-unitarias-guiadas`.
+- Git instalado (`git --version`).
+- Node.js 20 o superior (`node --version`) y npm.
+- Repositorio ubicado en la rama `pruebas-unitarias`.
 
-## Instalación
+## Relación con la aplicación desplegada
+
+La página publicada en Netlify (https://local-burguer.netlify.app) se genera desde la carpeta `public/` de la rama `main`. Las pruebas viven en una rama aparte, `pruebas-unitarias`, que parte de `main` y **solo agrega archivos**:
+
+| Archivo o carpeta | Para qué sirve |
+|---|---|
+| `tests/` | Las 15 suites de Vitest, una por HU (88 casos). |
+| `Documentacion/` | Este documento y el informe `CASOS_DE_PRUEBA_CA_15_HU.md`. |
+| `package.json` y `package-lock.json` | Declaran Vitest para instalarlo con npm. |
+| `public/shared/*-rules.js` (7 módulos) | Reglas de negocio que importan las pruebas: `admin`, `auth`, `cocina`, `comprobante`, `consulta-pedidos`, `incidencia` y `pedido`. |
+| `.gitignore` | Evita subir `node_modules/` y reportes de pruebas. |
+
+Ningún archivo existente de la aplicación (`auth.js`, `db.js`, `firebase-config.js`, páginas HTML, estilos) se modifica, y ninguna página importa los módulos `*-rules.js`. Por eso esta rama no cambia el comportamiento ni la apariencia de la página publicada, y las pruebas no leen ni escriben datos en Firebase.
+
+Esta rama reemplaza a la rama anterior `pruebas-unitarias-guiadas`, que además modificaba código de la aplicación (sesiones, transacciones, emuladores y estilos).
+
+## Obtener el repositorio e instalar
+
+Primera vez, desde PowerShell:
 
 ```powershell
-npm ci
+git clone https://github.com/KohakuAzureFire/local-hamburguesas-app.git
+cd local-hamburguesas-app
+git checkout pruebas-unitarias
+npm install
+```
+
+Si ya se tenía el repositorio clonado:
+
+```powershell
+cd local-hamburguesas-app
+git fetch
+git checkout pruebas-unitarias
+git pull
+npm install
 ```
 
 ## Ejecutar todas las pruebas una vez
@@ -36,6 +67,23 @@ npm test
 ```
 
 Vitest queda observando cambios y repite las pruebas al guardar un archivo. Para salir se presiona `q`.
+
+## Ver los resultados en el navegador (Vitest UI)
+
+Para presentar los resultados se puede usar la interfaz gráfica de Vitest:
+
+```powershell
+npx vitest --ui
+```
+
+1. La primera vez Vitest avisa `MISSING DEPENDENCY Cannot find dependency '@vitest/ui'` y pregunta si se desea instalar. Se responde `yes` y, al terminar, se vuelve a ejecutar `npx vitest --ui`.
+2. La terminal muestra una línea como `UI started at http://localhost:51204/__vitest__/?token=...`. Se abre **esa dirección completa, con el token** (en la terminal basta `Ctrl + clic`). Si se abre `http://localhost:51204/__vitest__/` sin el token, la página muestra «Vitest UI requires authentication».
+3. El token cambia en cada ejecución, así que se copia de nuevo cada vez.
+4. En la interfaz, el contador superior debe indicar `PASS (15)` y `FAIL (0)`. Cada archivo `hu-XX` se despliega para ver sus casos `CP-HUxx-yy | CAzz ...`.
+5. Al seleccionar un caso, la pestaña **Report** muestra el resultado y la pestaña **Code** muestra las líneas de la prueba. El botón ▶ vuelve a ejecutar todo y el buscador filtra por texto, por ejemplo `HU-02` o `700`.
+6. Para cerrar la interfaz se presiona `Ctrl + C` en la terminal.
+
+Al instalar `@vitest/ui`, npm lo agrega a `package.json` y `package-lock.json` locales. Esos cambios pueden subirse a la rama o descartarse; no afectan las pruebas ni la aplicación.
 
 ## Ejecutar una HU específica
 
@@ -111,8 +159,8 @@ npx vitest run tests/hu-01-registrar-pedido.test.js -t CP-HU01-03 --reporter=ver
 
 ## Procedimiento de verificación en el entorno desplegado
 
-1. **Identifica la versión.** En tu clon ejecuta `git switch pruebas-unitarias-guiadas`, `git pull --ff-only` y `git rev-parse --short HEAD`. Registra también el commit publicado en la URL académica. Para probar esa versión, verifica que ambos coincidan. Ejecuta la suite como se explica arriba para obtener la referencia unitaria.
-2. **Prepara el entorno.** Usa la URL de pruebas que publique el equipo desde `public/`, cuentas de prueba para los roles que intervienen y pedidos identificables. Comprueba que puedes iniciar sesión y consultar el catálogo. Si trabajas en localhost, la [configuración](../public/shared/firebase-config.js) espera Auth en 9099 y Firestore en 8085 para `demo-burger-local`. En ese caso se necesitan los emuladores con cuentas y datos cargados además del servidor web.
+1. **Identifica la versión.** La página publicada corresponde a la rama `main`. En tu clon ejecuta `git switch main`, `git pull --ff-only` y `git rev-parse --short HEAD`, y registra ese commit como la versión probada. Las reglas unitarias se ejecutan desde la rama `pruebas-unitarias`. Ejecuta la suite como se explica arriba para obtener la referencia unitaria.
+2. **Prepara el entorno.** Usa la URL de pruebas que publique el equipo desde `public/`, cuentas de prueba para los roles que intervienen y pedidos identificables. Comprueba que puedes iniciar sesión y consultar el catálogo. La [configuración](../public/shared/firebase-config.js) usa el proyecto de Firebase de producción incluso en localhost, por lo que todo pedido o cuenta creado durante estas pruebas queda en los datos reales; usa datos identificables como de prueba.
 3. **Selecciona el criterio.** Abre el [informe por HU](CASOS_DE_PRUEBA_CA_15_HU.md). Hay 76 CA clasificados como «Requiere interfaz/integración». Revisa también la parte observable de los 77 CA con evidencia unitaria. Por ejemplo, HU-01/CA01 contiene tanto la regla de disponibilidad como el estado deshabilitado del control en caja.
 4. **Diseña el caso antes de probar.** Copia el ID del CA, indica el rol, la pantalla inicial y los datos concretos. Escribe una acción reproducible y lo que debería poder observar otra persona. Asigna un ID distinto a cada escenario, por ejemplo `INT-HU03-CA07-01`. Elige escenarios adicionales cuando el criterio tenga varias condiciones.
 5. **Ejecuta y conserva evidencia.** Anota qué ocurrió, fecha, versión y captura o registro. Usa «Aprobada» cuando coincida con lo esperado, «Fallida» cuando observes una diferencia y «Bloqueada» cuando falte un requisito del entorno. Si falla, conserva el primer resultado y añade la repetición con el commit corregido.
@@ -342,3 +390,4 @@ Al ejecutarlo, sustituir el texto pendiente por la ruta y el control observados.
 - `Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md`: historias, CA, casos, datos y resultados.
 - `Documentacion/GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`: comandos y explicación.
 - `tests/hu-XX-*.test.js`: automatización en Vitest.
+- `public/shared/*-rules.js`: reglas de negocio que importan las pruebas.
