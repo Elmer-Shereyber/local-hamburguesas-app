@@ -19,7 +19,7 @@ La página publicada en Netlify (https://local-burguer.netlify.app) se genera de
 | `tests/codigo-real/` | 13 suites (48 casos) que importan el código real de la aplicación: `public/shared/utils.js`, `db.js` y `auth.js`. |
 | `tests/modulos-reglas/` | 14 suites (74 casos) sobre los módulos `*-rules.js`, que la página no usa. Se conservan los casos que se comportan igual que `main`. |
 | `tests/soporte/` y `vitest.config.js` | Firebase en memoria y sustitutos de `sessionStorage` y `window.location`, usados solo por las pruebas. |
-| `Documentacion/` | Este documento, el informe `CASOS_DE_PRUEBA_CA_15_HU.md` y la carpeta `evidencias/`. |
+| `Documentacion/` | Este documento, el informe `CASOS_DE_PRUEBA_CA_15_HU.md`, el `ANEXO_AUDITORIA_PRUEBAS.md` y la carpeta `evidencias/`. |
 | `package.json` y `package-lock.json` | Declaran Vitest para instalarlo con npm. |
 | `public/shared/*-rules.js` (7 módulos) | Reglas de negocio que importan las pruebas: `admin`, `auth`, `cocina`, `comprobante`, `consulta-pedidos`, `incidencia` y `pedido`. |
 | `.gitignore` | Evita subir `node_modules/` y reportes de pruebas. |
@@ -145,7 +145,7 @@ En casos simples, Arrange y Act pueden escribirse directamente dentro del `expec
 - `passed` se registra en el informe como **PASS**: el resultado obtenido coincide con el esperado.
 - `failed` se registra como **FAIL**: existe una diferencia; Vitest muestra el archivo, la línea, el valor esperado y el recibido.
 - Un caso diseñado que todavía no se ejecutó se registra como **NO EJECUTADO**, y uno bloqueado por el entorno como **PENDIENTE**. Ninguno de los dos cuenta como aprobado.
-- Una prueba aprobada confirma únicamente la regla del módulo `*-rules.js` que importa. La aplicación publicada no usa esos módulos, así que un PASS no prueba por sí solo el comportamiento de la página. El informe indica en la columna «Correspondencia con `main`» si cada caso es equivalente al código publicado.
+- Un PASS de tipo «Unitaria · código de la aplicación» confirma la función real que usa la página, con Firebase simulado. Un PASS de tipo «Unitaria · reglas replicadas» confirma la regla del módulo `*-rules.js`, que la página no importa; el [anexo de auditoría](ANEXO_AUDITORIA_PRUEBAS.md) indica dónde está la regla original.
 - Los CA que dependen de interfaz, Firebase, tiempo real o proveedores externos se identifican en el documento principal como no correspondientes a una unidad aislada.
 
 ## Agregar o modificar un caso
@@ -409,7 +409,8 @@ Al ejecutarlo, sustituir el texto pendiente por la ruta y el control observados.
 
 ## Documentos y archivos de referencia
 
-- `Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md`: historias, CA, casos, datos y resultados.
+- `Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md`: informe para presentar (historias, CA, casos, datos y resultados).
+- `Documentacion/ANEXO_AUDITORIA_PRUEBAS.md`: respaldo técnico (evidencia, casos eliminados, diferencias entre documentación y código, observaciones).
 - `Documentacion/GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`: comandos y explicación.
 - `tests/codigo-real/hu-XX-*.test.js`: pruebas unitarias sobre el código real de la aplicación.
 - `tests/modulos-reglas/hu-XX-*.test.js`: pruebas unitarias sobre los módulos de reglas.

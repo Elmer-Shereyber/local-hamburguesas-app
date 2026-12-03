@@ -1,6 +1,6 @@
 # Verificación: las pruebas sobre el código real detectan fallos
 
-Para comprobar que las pruebas de `tests/codigo-real/` no pasan siempre, se alteró temporalmente una línea del código real de la aplicación, se ejecutó `npx vitest run tests/codigo-real` y se restauró el archivo con `git checkout`. Fecha: 2026-12-03, commit base `73f5abf` (mismo código de `public/` que `f48fe7b`). Después de cada alteración, `git status public` quedó sin cambios.
+Para comprobar que las pruebas de `tests/codigo-real/` no pasan siempre, se alteró temporalmente una línea del código real de la aplicación, se ejecutó `npx vitest run tests/codigo-real` y se restauró el archivo con `git checkout`. Fecha: 2026-12-03, commit base `73f5abf` (mismo código de `public/` que `c2adf57`). Después de cada alteración, `git status public` quedó sin cambios.
 
 | # | Archivo alterado | Cambio introducido | Resultado | Casos que fallaron |
 |---:|---|---|---|---|
