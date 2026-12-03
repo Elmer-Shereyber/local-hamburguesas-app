@@ -8,6 +8,10 @@ Comprobar las reglas de negocio asociadas con los criterios de aceptación de pe
 
 Vitest ejecutó las funciones de la aplicación con datos controlados. Cada ficha conserva los criterios de su historia y detalla qué verificó cada caso. En los criterios que también describen pantallas, persistencia o servicios externos, el resultado se limita a las aserciones del archivo enlazado.
 
+Las reglas probadas están en los módulos `public/shared/*-rules.js`. En la versión publicada (rama `main`) ninguna página importa esos módulos: la aplicación aplica sus propias versiones de estas reglas dentro de cada pantalla. Por eso una prueba aprobada confirma la regla tal como está escrita en el módulo, no que la pantalla la aplique igual; esa comprobación forma parte de las pruebas de interfaz pendientes.
+
+Algunos criterios se cubren con un caso registrado en otra historia, porque la regla es compartida: HU-04/CA08 con CP-HU08-02 (orden de la cola), HU-04/CA11 con CP-HU03-08 (sin segunda reposición), HU-05/CA02 con CP-HU04-03 y CP-HU04-04 (motivo y observación), HU-09/CA06 con CP-HU03-04 (estado general) y HU-11/CA09 con CP-HU12-03 (agrupación por identificador).
+
 ## Resumen de resultados y cumplimiento funcional
 
 | Indicador | Resultado |
@@ -15,10 +19,10 @@ Vitest ejecutó las funciones de la aplicación con datos controlados. Cada fich
 | Casos unitarios ejecutados | 88 aprobados · 0 fallidos · 0 omitidos |
 | Aprobación de la suite | **100 %** (88 de 88 casos) |
 | Historias con evidencia unitaria | **15 de 15** |
-| CA con al menos una regla verificada por la suite | **77 de 153 (50,3 %)** |
-| · CA cubiertos por completo con pruebas unitarias | **46 de 153 (30,1 %)** |
-| · CA con la regla verificada y la parte de interfaz pendiente | **31 de 153 (20,3 %)** |
-| CA clasificados como «Requiere interfaz/integración» | **76 de 153 (49,7 %)** |
+| CA con al menos una regla verificada por la suite | **81 de 153 (52,9 %)** |
+| · CA cubiertos por completo con pruebas unitarias | **38 de 153 (24,8 %)** |
+| · CA con la regla verificada y la parte de interfaz pendiente | **43 de 153 (28,1 %)** |
+| CA clasificados como «Requiere interfaz/integración» | **72 de 153 (47,1 %)** |
 | Pruebas de interfaz o integración ejecutadas | **Ninguna** (pendientes) |
 
 **Tipos de verificación usados en las tablas de criterios:**
@@ -29,30 +33,30 @@ Vitest ejecutó las funciones de la aplicación con datos controlados. Cada fich
 
 ### Estado final
 
-**Suite de pruebas unitarias aprobada. Cumplimiento funcional integral de las 15 HU parcialmente verificado.** Este informe solo contiene resultados de pruebas unitarias; no se ejecutaron pruebas de interfaz ni de integración. Solo 46 criterios quedan cubiertos por completo. En los 31 criterios parciales se verificó la regla, pero falta observar su efecto en la aplicación. Por ejemplo, en HU-01/CA01 se verificó que la función rechaza un producto sin disponibilidad; para confirmar el criterio completo también se debe observar ese producto deshabilitado en el catálogo de caja.
+**Suite de pruebas unitarias aprobada. Cumplimiento funcional integral de las 15 HU parcialmente verificado.** Este informe solo contiene resultados de pruebas unitarias; no se ejecutaron pruebas de interfaz ni de integración. Solo 38 criterios quedan cubiertos por completo. En los 43 criterios parciales se verificó la regla, pero falta observar su efecto en la aplicación. Por ejemplo, en HU-01/CA01 se verificó que la función rechaza un producto sin disponibilidad; para confirmar el criterio completo también se debe observar ese producto deshabilitado en el catálogo de caja.
 
-Los 31 criterios parciales y los 76 criterios de la última columna quedan pendientes de acreditación en este informe. Entre ellos están la actualización de un pedido entre cocina y caja y el uso único del enlace de recuperación. Para cerrar cada uno se debe vincular el CA con el caso de interfaz o integración correspondiente, su resultado observado y su estado. El porcentaje de cumplimiento funcional completo queda pendiente de esa revisión.
+Los 43 criterios parciales y los 72 criterios de la última columna quedan pendientes de acreditación en este informe. Entre ellos están la actualización de un pedido entre cocina y caja y el uso único del enlace de recuperación. Para cerrar cada uno se debe vincular el CA con el caso de interfaz o integración correspondiente, su resultado observado y su estado. El porcentaje de cumplimiento funcional completo queda pendiente de esa revisión.
 
 ### Resultados por historia
 
 | Historia | Casos aprobados / ejecutados | CA documentados | CA cubiertos por pruebas unitarias | CA unitarios parciales (interfaz pendiente) | CA que requieren interfaz/integración |
 |---|---:|---:|---:|---:|---:|
 | HU-01 · Registrar pedido | 10/10 | 10 | 8 | 2 | 0 |
-| HU-02 · Emitir comprobante de pago | 10/10 | 14 | 4 | 4 | 6 |
-| HU-03 · Consultar pedidos | 10/10 | 15 | 7 | 3 | 5 |
-| HU-04 · Registrar reposición | 7/7 | 11 | 3 | 1 | 7 |
-| HU-05 · Solicitar devolución | 7/7 | 10 | 4 | 2 | 4 |
-| HU-06 · Procesar devolución | 6/6 | 11 | 3 | 2 | 6 |
+| HU-02 · Emitir comprobante de pago | 10/10 | 14 | 2 | 6 | 6 |
+| HU-03 · Consultar pedidos | 10/10 | 15 | 5 | 5 | 5 |
+| HU-04 · Registrar reposición | 7/7 | 11 | 4 | 2 | 5 |
+| HU-05 · Solicitar devolución | 7/7 | 10 | 5 | 2 | 3 |
+| HU-06 · Procesar devolución | 6/6 | 11 | 2 | 3 | 6 |
 | HU-07 · Gestionar disponibilidad de productos | 2/2 | 8 | 0 | 1 | 7 |
-| HU-08 · Visualizar pedidos en cocina | 3/3 | 9 | 3 | 0 | 6 |
-| HU-09 · Actualizar estado de productos | 6/6 | 11 | 3 | 1 | 7 |
-| HU-10 · Gestionar usuarios | 6/6 | 9 | 2 | 2 | 5 |
-| HU-11 · Gestionar productos | 5/5 | 9 | 3 | 1 | 5 |
-| HU-12 · Consultar ganancias e incidencias | 4/4 | 14 | 6 | 0 | 8 |
+| HU-08 · Visualizar pedidos en cocina | 3/3 | 9 | 2 | 1 | 6 |
+| HU-09 · Actualizar estado de productos | 6/6 | 11 | 3 | 2 | 6 |
+| HU-10 · Gestionar usuarios | 6/6 | 9 | 1 | 3 | 5 |
+| HU-11 · Gestionar productos | 5/5 | 9 | 1 | 3 | 5 |
+| HU-12 · Consultar ganancias e incidencias | 4/4 | 14 | 5 | 1 | 8 |
 | HU-13 · Iniciar Sesión | 8/8 | 10 | 0 | 8 | 2 |
 | HU-14 · Cerrar Sesión | 2/2 | 5 | 0 | 2 | 3 |
 | HU-15 · Recuperar Contraseña (Admin) | 2/2 | 7 | 0 | 2 | 5 |
-| **Total** | **88/88** | **153** | **46** | **31** | **76** |
+| **Total** | **88/88** | **153** | **38** | **43** | **72** |
 
 ## HU-01: Registrar pedido
 
@@ -125,9 +129,9 @@ Como cajera, quiero emitir la boleta o factura de un pedido ya registrado, valid
 | CA07 | **Validación del DNI:** al elegir "Boleta con DNI" (por obligación o por elección voluntaria del cliente aun con monto menor a S/ 700), el sistema solicita el DNI, lo valida con RENIEC/SUNAT y autocompleta el nombre, no editable. | Unitaria parcial · interfaz pendiente |
 | CA08 | **Importe único, sin desglose:** en ambas variantes, la boleta muestra el detalle de productos con cantidad y precio unitario, y un importe total único que ya incluye todos los tributos. No se discrimina el IGV. | Requiere interfaz/integración |
 | CA09 | **Datos del comprador:** la cajera ingresa el RUC, el sistema lo valida con SUNAT y autocompleta razón social y domicilio fiscal, no editables. Si el RUC no es válido, no se puede finalizar hasta corregirlo. | Unitaria parcial · interfaz pendiente |
-| CA10 | **Desglose obligatorio:** la factura muestra el detalle de productos con cantidad y precio unitario, el valor de venta (sin IGV), el IGV discriminado (18%), y el importe total, expresado en números y en letras. | Prueba unitaria |
+| CA10 | **Desglose obligatorio:** la factura muestra el detalle de productos con cantidad y precio unitario, el valor de venta (sin IGV), el IGV discriminado (18%), y el importe total, expresado en números y en letras. | Unitaria parcial · interfaz pendiente |
 | CA11 | **Leyenda en copias:** las copias incluyen la leyenda "COPIA SIN DERECHO A CRÉDITO FISCAL DEL IGV". | Requiere interfaz/integración |
-| CA12 | **Identificación del comprobante:** no existe alias del cliente; el comprobante se identifica por su serie y número correlativo, generado automáticamente. | Prueba unitaria |
+| CA12 | **Identificación del comprobante:** no existe alias del cliente; el comprobante se identifica por su serie y número correlativo, generado automáticamente. | Unitaria parcial · interfaz pendiente |
 | CA13 | **Datos mínimos comunes:** todo comprobante incluye datos del emisor, serie y correlativo, fecha de emisión, detalle de productos con cantidad y precio, importe total y modalidad de pago registrada en HU-01. | Requiere interfaz/integración |
 | CA14 | **Habilitación para cocina:** al emitirse el comprobante, el pedido pasa a estado *Pendiente* y se hace visible en la pantalla de cocina (ver HU-03). | Requiere interfaz/integración |
 
@@ -165,7 +169,7 @@ Como cajera, quiero consultar los pedidos del día y ver el estado general de ca
 
 | CA | Criterio | Tipo de verificación |
 |---|---|---|
-| CA01 | **Pedidos recientes por defecto:** al ingresar al módulo, el sistema muestra los 10 pedidos más recientes del día, del más reciente al más antiguo, con su código, estado general e indicadores de devolución o reposición, si corresponde. | Prueba unitaria |
+| CA01 | **Pedidos recientes por defecto:** al ingresar al módulo, el sistema muestra los 10 pedidos más recientes del día, del más reciente al más antiguo, con su código, estado general e indicadores de devolución o reposición, si corresponde. | Unitaria parcial · interfaz pendiente |
 | CA02 | **Búsqueda por comprobante:** la cajera filtra por número de comprobante. Si no hay coincidencias, el sistema lo indica. | Unitaria parcial · interfaz pendiente |
 | CA03 | **Alcance de la consulta:** la cajera solo puede consultar pedidos del día actual. | Prueba unitaria |
 | CA04 | **Ver detalle:** al seleccionar un pedido, el sistema muestra código, comprobante, fecha y hora, productos con cantidad, precio y estado individual, total, estado general e indicadores de devolución o reposición. | Requiere interfaz/integración |
@@ -174,7 +178,7 @@ Como cajera, quiero consultar los pedidos del día y ver el estado general de ca
 | CA07 | **Actualización de estados:** los cambios que hace cocina se reflejan en tiempo real para la cajera. | Requiere interfaz/integración |
 | CA08 | **Confirmar entrega:** disponible solo cuando el pedido está *Listo*; al confirmarla, pasa a *Entregado*. | Unitaria parcial · interfaz pendiente |
 | CA09 | **Sincronización con cocina:** un pedido *Listo* permanece en la pantalla de cocina hasta que la cajera confirma la entrega. | Requiere interfaz/integración |
-| CA10 | **Indicadores visibles:** *Con reposición*, *Devolución solicitada* o *Devolución procesada*, junto con los productos afectados. | Prueba unitaria |
+| CA10 | **Indicadores visibles:** *Con reposición*, *Devolución solicitada* o *Devolución procesada*, junto con los productos afectados. | Unitaria parcial · interfaz pendiente |
 | CA11 | **Solo sobre pedidos entregados:** las devoluciones y reposiciones solo se registran sobre pedidos *Entregados*. Si el pedido es una reposición ya entregada, solo puede solicitarse una devolución; no se permite una segunda reposición. | Prueba unitaria |
 | CA12 | **El estado de entrega se conserva:** una devolución o reposición no cambia el estado general del pedido original. | Prueba unitaria |
 | CA13 | **Pedido de reposición:** genera un pedido nuevo, vinculado al que reemplaza, con el mismo producto reclamado y su propio ciclo de estados. Se identifica como "Reposición del pedido #025", tiene total S/ 0.00 y aparece en cocina con etiqueta *Reposición* y prioridad al inicio de la cola (sin desplazar lo que ya está *En preparación*). | Requiere interfaz/integración |
@@ -222,10 +226,10 @@ Como cajera, quiero registrar la reposición de uno o más productos de un pedid
 | CA05 | **Sin productos alternativos:** este flujo no ofrece productos sustitutos de otro tipo ni calcula diferencias de precio. | Requiere interfaz/integración |
 | CA06 | **Reposición sin cobro:** la reposición siempre tiene importe S/ 0.00 y no solicita modalidad de pago. | Requiere interfaz/integración |
 | CA07 | **Generación del pedido de reposición:** al confirmar, el sistema crea un pedido nuevo vinculado al pedido reclamado, identificado como "Reposición del pedido #025", con total S/ 0.00 y estado *Pendiente*. | Requiere interfaz/integración |
-| CA08 | **Prioridad en cocina:** el pedido de reposición aparece en la pantalla de cocina con la etiqueta *Reposición*, al inicio de la cola, por delante de los pedidos *Pendientes* (sin desplazar los que ya están *En preparación*). Entre reposiciones se respeta el orden de registro. | Requiere interfaz/integración |
+| CA08 | **Prioridad en cocina:** el pedido de reposición aparece en la pantalla de cocina con la etiqueta *Reposición*, al inicio de la cola, por delante de los pedidos *Pendientes* (sin desplazar los que ya están *En preparación*). Entre reposiciones se respeta el orden de registro. | Unitaria parcial · interfaz pendiente |
 | CA09 | **Indicador en el pedido original:** el pedido original muestra *Con reposición*, con los productos afectados, sin cambiar su estado general. | Requiere interfaz/integración |
 | CA10 | **Solo reemplazos:** el pedido de reposición contiene únicamente los productos de reemplazo. Productos adicionales se registran como un pedido nuevo e independiente. | Requiere interfaz/integración |
-| CA11 | **Sin segunda reposición:** no puede registrarse una nueva reposición sobre un pedido de reposición. Si el cliente no queda conforme después de recibirla, solo puede solicitar una devolución vinculada para cerrar el caso. | Requiere interfaz/integración |
+| CA11 | **Sin segunda reposición:** no puede registrarse una nueva reposición sobre un pedido de reposición. Si el cliente no queda conforme después de recibirla, solo puede solicitar una devolución vinculada para cerrar el caso. | Prueba unitaria |
 
 ### Resultados de pruebas
 
@@ -259,7 +263,7 @@ Como cajera, quiero registrar la solicitud de devolución de uno o más producto
 | CA | Criterio | Tipo de verificación |
 |---|---|---|
 | CA01 | **Selección de pedido y productos:** desde un pedido del día en estado *Entregado*, la cajera selecciona uno o más productos y la cantidad a devolver, sin superar las unidades que aún no tengan devolución ni reposición registrada. | Prueba unitaria |
-| CA02 | **Motivo obligatorio:** misma lista fija y regla de observación que en Registrar reposición (CA02). | Requiere interfaz/integración |
+| CA02 | **Motivo obligatorio:** misma lista fija y regla de observación que en Registrar reposición (CA02). | Prueba unitaria |
 | CA03 | **Monto calculado automáticamente:** el sistema calcula el monto a devolver según lo pagado por los productos y cantidades seleccionados; no es editable. | Unitaria parcial · interfaz pendiente |
 | CA04 | **Modalidad de devolución:** la cajera registra la modalidad elegida por el cliente: Yape, Plin o Transferencia bancaria. El efectivo no está disponible. | Prueba unitaria |
 | CA05 | **Datos según modalidad:** Yape o Plin: número de teléfono (solo números, 9 dígitos) y nombre del titular (texto, hasta 100 caracteres). Transferencia: la cajera ingresa **una** de las dos opciones: número de cuenta (solo números, 10 a 20 dígitos) o CCI (solo números, 20 dígitos), más el nombre del titular. | Prueba unitaria |
@@ -306,7 +310,7 @@ Como administrador, quiero ver las solicitudes de devolución pendientes y regis
 | CA04 | **Comprobante obligatorio:** el sistema no permite marcar la solicitud como procesada sin un archivo adjunto. | Prueba unitaria |
 | CA05 | **Sin verificación externa:** el sistema no valida el contenido del archivo ni se conecta a ninguna entidad bancaria; solo lo almacena como respaldo. | Requiere interfaz/integración |
 | CA06 | **Cambio de estado:** al registrar el procesamiento, la solicitud pasa de *Solicitada* a *Procesada*, con la fecha y hora del registro. | Requiere interfaz/integración |
-| CA07 | **Canal real y corrección de datos de destino:** el administrador puede acordar con el cliente cambiar el canal de reembolso (Yape, Plin o Transferencia bancaria) o corregir errores de tipeo en el número de cuenta, CCI o teléfono ingresados en caja (validando longitud y formato numérico en tiempo real: 9 dígitos para Yape/Plin, 10 a 20 dígitos para número de cuenta y 20 dígitos para CCI). El sistema conserva los datos de destino originales registrados en caja para fines de auditoría y trazabilidad contable. | Prueba unitaria |
+| CA07 | **Canal real y corrección de datos de destino:** el administrador puede acordar con el cliente cambiar el canal de reembolso (Yape, Plin o Transferencia bancaria) o corregir errores de tipeo en el número de cuenta, CCI o teléfono ingresados en caja (validando longitud y formato numérico en tiempo real: 9 dígitos para Yape/Plin, 10 a 20 dígitos para número de cuenta y 20 dígitos para CCI). El sistema conserva los datos de destino originales registrados en caja para fines de auditoría y trazabilidad contable. | Unitaria parcial · interfaz pendiente |
 | CA08 | **Reflejo en consulta:** una vez procesada, el pedido asociado muestra el indicador *Devolución procesada* en *Consultar pedidos*, en lugar de *Devolución solicitada*. | Requiere interfaz/integración |
 | CA09 | **Solo administrador:** únicamente el rol administrador accede a este módulo. | Requiere interfaz/integración |
 | CA10 | **No reversible:** una vez marcada como *Procesada*, no puede volver a *Solicitada* ni anularse. | Prueba unitaria |
@@ -377,7 +381,7 @@ Como área de cocina, quiero ver los pedidos en curso con sus productos y cantid
 
 | CA | Criterio | Tipo de verificación |
 |---|---|---|
-| CA01 | **Pedidos visibles:** el sistema muestra los pedidos en estado *Pendiente*, *En preparación* y *Listo*. Los *Entregados* no se muestran. | Prueba unitaria |
+| CA01 | **Pedidos visibles:** el sistema muestra los pedidos en estado *Pendiente*, *En preparación* y *Listo*. Los *Entregados* no se muestran. | Unitaria parcial · interfaz pendiente |
 | CA02 | **Datos por pedido:** cada pedido muestra su código, hora de registro, lista de productos con su cantidad y estado individual, y el detalle general si la cajera lo ingresó. | Requiere interfaz/integración |
 | CA03 | **Orden de la cola:** entre los pedidos que aún no están *En preparación*, los de reposición se muestran primero, ordenados por hora de registro entre ellos, y luego los demás pedidos *Pendientes*, del más antiguo al más reciente. Los pedidos *En preparación* mantienen su posición según el momento en que cocina los tomó. | Prueba unitaria |
 | CA04 | **Sin reordenar en marcha:** una vez que un pedido pasa a *En preparación*, no cambia de posición en la cola por la llegada de nuevos pedidos o reposiciones. | Prueba unitaria |
@@ -419,7 +423,7 @@ Como área de cocina, quiero actualizar el estado de cada producto dentro de un 
 | CA03 | **Cambio manual individual:** cocina cambia el estado de cada producto con una acción directa (tocar el producto o su botón), sin pasos adicionales. | Requiere interfaz/integración |
 | CA04 | **Acción general para productos con preparación:** cocina puede usar un botón "Iniciar preparación del pedido" que mueve a *En preparación* todos los productos *Con preparación* que estén en *Pendiente*, en un solo paso. Solo está disponible si ninguno de esos productos ya avanzó de estado. Los productos de *Servicio inmediato* no se ven afectados por este botón; se marcan individualmente. | Unitaria parcial · interfaz pendiente |
 | CA05 | **Aplica a toda la cantidad:** el cambio de estado afecta a la cantidad completa de ese producto dentro del pedido; no se maneja preparación parcial por unidades. | Requiere interfaz/integración |
-| CA06 | **Estado general automático:** el cambio de estado de un producto recalcula automáticamente el estado general del pedido, según las reglas ya definidas en *Consultar pedidos*. | Requiere interfaz/integración |
+| CA06 | **Estado general automático:** el cambio de estado de un producto recalcula automáticamente el estado general del pedido, según las reglas ya definidas en *Consultar pedidos*. | Unitaria parcial · interfaz pendiente |
 | CA07 | **Sin acción sobre el estado general:** cocina no fija el estado general del pedido de forma manual; es siempre un resultado del estado de sus productos. | Requiere interfaz/integración |
 | CA08 | **Visibilidad inmediata:** el cambio se refleja en tiempo real en la pantalla de cocina y en la consulta de la cajera. | Requiere interfaz/integración |
 | CA09 | **Sin retroceso:** una vez que un producto cambia de estado, no puede regresar a un estado anterior. Si cocina se equivoca, la corrección se maneja de forma operativa (por ejemplo, verificando antes de tocar el botón), no mediante una función de retroceso en el sistema. | Prueba unitaria |
@@ -464,7 +468,7 @@ Como administrador, quiero crear y eliminar las cuentas de cajera y de cocina, p
 | CA06 | **Eliminar cuenta y purga de credenciales:** el administrador puede eliminar la cuenta de cajera o de cocina en cualquier momento. La eliminación purga de forma completa tanto el registro en Firestore como el usuario en Firebase Authentication (`deleteUser`), liberando el rol inmediatamente y permitiendo reutilizar el mismo nombre de usuario con una nueva contraseña sin conflictos de credenciales huérfanas. | Requiere interfaz/integración |
 | CA07 | **Cierre forzado de sesión en tiempo real:** si la cuenta eliminada tenía una sesión activa en cualquier navegador o terminal, el sistema detecta de inmediato la baja mediante escucha en tiempo real de Firestore (y en su próxima acción o validación periódica), cerrando la sesión de forma forzada y redirigiendo al usuario a la pantalla de inicio de sesión con una alerta informativa. | Requiere interfaz/integración |
 | CA08 | **Historial intacto:** eliminar o recrear una cuenta no elimina ni modifica los pedidos, reposiciones o devoluciones ya registrados. Esos registros conservan el nombre de usuario que los generó, como un dato de texto, sin depender de que la cuenta siga existiendo. Si el nombre de usuario se reutiliza, los registros antiguos y nuevos mostrarán el mismo texto, sin distinguir que se trató de personas distintas. | Requiere interfaz/integración |
-| CA09 | **Sin recuperación propia:** cajera y cocina no tienen recuperación de contraseña; si la olvidan, el administrador elimina su cuenta y crea una nueva. | Prueba unitaria |
+| CA09 | **Sin recuperación propia:** cajera y cocina no tienen recuperación de contraseña; si la olvidan, el administrador elimina su cuenta y crea una nueva. | Unitaria parcial · interfaz pendiente |
 
 ### Resultados de pruebas
 
@@ -499,12 +503,12 @@ Como administrador, quiero crear, modificar y eliminar los productos del menú, 
 | CA01 | **Crear producto:** el administrador ingresa nombre, precio (solo valores positivos) y tipo (*Con preparación* / *Servicio inmediato*). El sistema genera un identificador interno único, que el administrador no ve ni ingresa. | Unitaria parcial · interfaz pendiente |
 | CA02 | **Nombre único:** no se permite un nombre que coincida con el de un producto activo existente, ignorando mayúsculas/minúsculas y espacios de más. | Prueba unitaria |
 | CA03 | **Disponible por defecto:** al crearse, el producto queda *Disponible*. | Requiere interfaz/integración |
-| CA04 | **Modificar nombre y precio:** el administrador puede modificar el nombre y el precio de un producto existente, con la misma validación de unicidad del CA02. El identificador interno no cambia. | Prueba unitaria |
-| CA05 | **Tipo no editable:** el tipo de producto (*Con preparación* / *Servicio inmediato*) se define al crearlo y no puede modificarse después, para no afectar la lógica de estados de pedidos en curso. Si se necesita cambiar, se elimina el producto y se crea uno nuevo. | Prueba unitaria |
+| CA04 | **Modificar nombre y precio:** el administrador puede modificar el nombre y el precio de un producto existente, con la misma validación de unicidad del CA02. El identificador interno no cambia. | Unitaria parcial · interfaz pendiente |
+| CA05 | **Tipo no editable:** el tipo de producto (*Con preparación* / *Servicio inmediato*) se define al crearlo y no puede modificarse después, para no afectar la lógica de estados de pedidos en curso. Si se necesita cambiar, se elimina el producto y se crea uno nuevo. | Requiere interfaz/integración |
 | CA06 | **Pedidos ya registrados no se alteran:** modificar un producto no cambia los pedidos ya registrados que lo incluyen; conservan el nombre y precio tal como estaban al momento de la venta. | Requiere interfaz/integración |
 | CA07 | **Eliminar producto:** al eliminarse, deja de mostrarse a la cajera y al área de cocina para nuevas selecciones. Su nombre queda libre para reutilizarse en un producto nuevo, sin relación con el eliminado. | Requiere interfaz/integración |
 | CA08 | **Historial intacto:** eliminar un producto no elimina ni modifica los pedidos ya registrados que lo incluyen. | Requiere interfaz/integración |
-| CA09 | **Reportes por identificador:** los reportes de ventas por producto agrupan por el identificador interno, no por el nombre, de modo que un producto renombrado sigue contándose como uno solo. | Requiere interfaz/integración |
+| CA09 | **Reportes por identificador:** los reportes de ventas por producto agrupan por el identificador interno, no por el nombre, de modo que un producto renombrado sigue contándose como uno solo. | Unitaria parcial · interfaz pendiente |
 
 ### Resultados de pruebas
 
@@ -516,7 +520,7 @@ Como administrador, quiero crear, modificar y eliminar los productos del menú, 
 | CP-HU11-02 / CA01 | rechaza precio no positivo y tipo desconocido | Precio 0 y tipo Otro | Reporta precio y tipo inválidos | `PRECIO_INVALIDO` y `TIPO_INVALIDO` | Aprobada |
 | CP-HU11-03 / CA02 | detecta nombres duplicados sin distinguir espacios o mayúsculas | Nombre existente con mayúsculas y espacios distintos | Detecta nombre duplicado | `NOMBRE_DUPLICADO`; nombre normalizado «hamburguesa royal». | Aprobada |
 | CP-HU11-04 / CA04 | permite editar el mismo producto | Edición del mismo ID con nuevo precio | No se considera duplicado de sí mismo | `valido = true` para el mismo ID. | Aprobada |
-| CP-HU11-05 / CA05 | solo admite los dos tipos definidos | Servicio inmediato e Inventario | Acepta el tipo definido y rechaza el desconocido | Servicio inmediato → `true`; Inventario → `false`. | Aprobada |
+| CP-HU11-05 / CA01 | solo admite los dos tipos definidos | Servicio inmediato e Inventario | Acepta el tipo definido y rechaza el desconocido | Servicio inmediato → `true`; Inventario → `false`. | Aprobada |
 
 ## HU-12: Consultar ganancias e incidencias
 
@@ -540,7 +544,7 @@ Como administrador, quiero consultar las ganancias del negocio en un rango de fe
 | CA03 | **Pestañas separadas:** la información se organiza en dos pestañas: *Ganancias* e *Incidencias*. El rango de fechas seleccionado aplica a ambas. | Requiere interfaz/integración |
 | CA04 | **Total de ventas:** el sistema muestra el monto total vendido en el rango seleccionado, sumando el total de todos los pedidos cobrados. Las reposiciones sin costo no incrementan las ventas. | Prueba unitaria |
 | CA05 | **Desglose por modalidad de pago:** el sistema muestra cuánto se cobró en cada modalidad (Efectivo, Yape, Plin, Transferencia) dentro del rango seleccionado. | Prueba unitaria |
-| CA06 | **Ventas por producto y desglose de pedidos:** el sistema muestra las ventas agrupadas por producto (cantidad y monto acumulado por identificador interno) y, en la sección inferior de detalles, presenta el desglose ordenado de pedidos completos del día/rango con su correlativo de comprobante, tipo de pago, productos y clientes, integrando directamente las incidencias asociadas (reposiciones y notas de crédito de devolución). | Prueba unitaria |
+| CA06 | **Ventas por producto y desglose de pedidos:** el sistema muestra las ventas agrupadas por producto (cantidad y monto acumulado por identificador interno) y, en la sección inferior de detalles, presenta el desglose ordenado de pedidos completos del día/rango con su correlativo de comprobante, tipo de pago, productos y clientes, integrando directamente las incidencias asociadas (reposiciones y notas de crédito de devolución). | Unitaria parcial · interfaz pendiente |
 | CA07 | **Monto neto e impacto por fecha de reembolso:** el sistema muestra el total de devoluciones procesadas y el monto neto (ventas brutas menos reembolsos efectivos). Las devoluciones impactan financieramente el arqueo y balance en la fecha en que fueron efectivamente pagadas/procesadas por el administrador con su comprobante de pago, independientemente de la fecha en que se registró la solicitud original en caja. | Prueba unitaria |
 | CA08 | **Listado de reposiciones:** el administrador puede ver todas las reposiciones registradas en el rango de fechas, con el pedido original, los productos afectados, el motivo y su condición de reposición sin costo. | Requiere interfaz/integración |
 | CA09 | **Listado de devoluciones:** el administrador puede ver todas las devoluciones del rango, con su estado (*Solicitada* / *Procesada*), el pedido original, los productos afectados, el motivo, el monto y, si está procesada, el comprobante adjunto registrado en *Procesar devolución*. | Requiere interfaz/integración |

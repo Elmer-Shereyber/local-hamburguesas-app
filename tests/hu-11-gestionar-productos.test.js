@@ -23,7 +23,7 @@ describe('HU-11 Gestionar productos', () => {
     expect(validarProducto({ id: 'p1', nombre: 'Hamburguesa', precio: 16, tipo: 'Con preparación' }, existentes).valido).toBe(true);
   });
 
-  it('CP-HU11-05 | CA05 solo admite los dos tipos definidos', () => {
+  it('CP-HU11-05 | CA01 solo admite los dos tipos definidos', () => {
     expect(validarProducto({ nombre: 'Gaseosa', precio: 5, tipo: 'Servicio inmediato' }).valido).toBe(true);
     expect(validarProducto({ nombre: 'Gaseosa', precio: 5, tipo: 'Inventario' }).valido).toBe(false);
   });
