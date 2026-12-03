@@ -124,9 +124,10 @@ En casos simples, Arrange y Act pueden escribirse directamente dentro del `expec
 
 ## Interpretación
 
-- `passed`: el resultado obtenido coincide con el esperado.
-- `failed`: existe una diferencia; Vitest muestra el archivo, la línea, el valor esperado y el recibido.
-- Una prueba aprobada confirma únicamente la regla aislada descrita por su CA.
+- `passed` se registra en el informe como **PASS**: el resultado obtenido coincide con el esperado.
+- `failed` se registra como **FAIL**: existe una diferencia; Vitest muestra el archivo, la línea, el valor esperado y el recibido.
+- Un caso diseñado que todavía no se ejecutó se registra como **NO EJECUTADO**, y uno bloqueado por el entorno como **PENDIENTE**. Ninguno de los dos cuenta como aprobado.
+- Una prueba aprobada confirma únicamente la regla del módulo `*-rules.js` que importa. La aplicación publicada no usa esos módulos, así que un PASS no prueba por sí solo el comportamiento de la página. El informe indica en la columna «Correspondencia con `main`» si cada caso es equivalente al código publicado.
 - Los CA que dependen de interfaz, Firebase, tiempo real o proveedores externos se identifican en el documento principal como no correspondientes a una unidad aislada.
 
 ## Agregar o modificar un caso
@@ -391,3 +392,14 @@ Al ejecutarlo, sustituir el texto pendiente por la ruta y el control observados.
 - `Documentacion/GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`: comandos y explicación.
 - `tests/hu-XX-*.test.js`: automatización en Vitest.
 - `public/shared/*-rules.js`: reglas de negocio que importan las pruebas.
+- `Documentacion/evidencias/unitarias/`: registro de la última ejecución (`ejecucion.md`), salida de consola (`vitest-salida.log`) y reporte JSON (`vitest-resultados.json`).
+
+## Registrar una nueva ejecución como evidencia
+
+Cada vez que cambien las pruebas o los módulos, se vuelve a generar la evidencia y se actualiza `ejecucion.md` con la fecha, el commit (`git rev-parse --short HEAD`), las versiones (`node -v`, `npm -v`) y los totales del JSON:
+
+```powershell
+npx vitest run --reporter=verbose --reporter=json --outputFile.json=Documentacion/evidencias/unitarias/vitest-resultados.json > Documentacion/evidencias/unitarias/vitest-salida.log
+```
+
+El resultado obtenido de cada caso en el informe se escribe después de revisar ese reporte, nunca antes de ejecutar.

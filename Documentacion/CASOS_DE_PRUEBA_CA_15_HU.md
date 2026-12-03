@@ -1,62 +1,135 @@
-# Informe de pruebas unitarias de las 15 historias de usuario
+# Informe de pruebas de las 15 historias de usuario · Local Hamburguesas App
 
 ## Objetivo
 
-Comprobar las reglas de negocio asociadas con los criterios de aceptación de pedidos, comprobantes, incidencias, cocina, administración y acceso.
+Verificar los criterios de aceptación (CA) de las 15 historias de usuario de Burger Local: pedidos, comprobantes, consulta de pedidos, incidencias (reposición y devolución), cocina, administración (usuarios, productos y reportes) y acceso (inicio y cierre de sesión, recuperación de contraseña). Para cada caso se registra la historia, el CA, la unidad probada, los datos, el resultado esperado, el resultado obtenido en una ejecución real, la herramienta, el entorno y la evidencia.
 
 ## Alcance
 
-Vitest ejecutó las funciones de la aplicación con datos controlados. Cada ficha conserva los criterios de su historia y detalla qué verificó cada caso. En los criterios que también describen pantallas, persistencia o servicios externos, el resultado se limita a las aserciones del archivo enlazado.
-
-Las reglas probadas están en los módulos `public/shared/*-rules.js`. En la versión publicada (rama `main`) ninguna página importa esos módulos: la aplicación aplica sus propias versiones de estas reglas dentro de cada pantalla. Por eso una prueba aprobada confirma la regla tal como está escrita en el módulo, no que la pantalla la aplique igual; esa comprobación forma parte de las pruebas de interfaz pendientes.
-
-Algunos criterios se cubren con un caso registrado en otra historia, porque la regla es compartida: HU-04/CA08 con CP-HU08-02 (orden de la cola), HU-04/CA11 con CP-HU03-08 (sin segunda reposición), HU-05/CA02 con CP-HU04-03 y CP-HU04-04 (motivo y observación), HU-09/CA06 con CP-HU03-04 (estado general) y HU-11/CA09 con CP-HU12-03 (agrupación por identificador).
-
-## Resumen de resultados y cumplimiento funcional
-
-| Indicador | Resultado |
+| Aspecto | Situación actual |
 |---|---|
-| Casos unitarios ejecutados | 88 aprobados · 0 fallidos · 0 omitidos |
-| Aprobación de la suite | **100 %** (88 de 88 casos) |
-| Historias con evidencia unitaria | **15 de 15** |
-| CA con al menos una regla verificada por la suite | **81 de 153 (52,9 %)** |
-| · CA cubiertos por completo con pruebas unitarias | **38 de 153 (24,8 %)** |
-| · CA con la regla verificada y la parte de interfaz pendiente | **43 de 153 (28,1 %)** |
-| CA clasificados como «Requiere interfaz/integración» | **72 de 153 (47,1 %)** |
-| Pruebas de interfaz o integración ejecutadas | **Ninguna** (pendientes) |
+| Historias incluidas | HU-01 a HU-15 (153 CA en `Documentacion/1_` a `5_`). |
+| Pruebas ejecutadas | 88 casos unitarios automatizados con Vitest 5.1.2. |
+| Pruebas diseñadas sin ejecutar | 2 casos de interfaz (Playwright): `INT-HU03-CA07-01` e `INT-HU14-CA02-01`, descritos en `GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`. |
+| Entorno de ejecución | Local, sin navegador ni Firebase. Rama `pruebas-unitarias`. Registro en [`evidencias/unitarias/ejecucion.md`](evidencias/unitarias/ejecucion.md). |
+| Aplicación publicada | https://local-burguer.netlify.app, generada desde `main` (commit `4ca2a77`). No se ejecutaron pruebas contra ella. |
+
+**Limitaciones conocidas:**
+
+1. **Las 88 pruebas no ejecutan el código desplegado.** Importan los módulos `public/shared/*-rules.js`, que solo existen en esta rama. Ninguna página de la aplicación los importa: cada pantalla de `main` aplica su propia versión de las reglas. Por eso `88 passed` confirma las reglas tal como están escritas en esos módulos, no el comportamiento de la página publicada.
+2. **14 de los 88 casos esperan un comportamiento distinto del código de `main`.** Se detallan en [Correspondencia con el código desplegado](#correspondencia-con-el-código-desplegado).
+3. **No se ejecutaron pruebas de interfaz ni de integración** (navegador, Firebase Authentication, Firestore, RENIEC/SUNAT).
+4. **Algunos CA no coinciden con el código implementado.** Se registran en [Diferencias entre la documentación y el código](#diferencias-entre-la-documentación-y-el-código).
+
+## Resumen de resultados
+
+| Indicador | Valor |
+|---|---:|
+| Casos diseñados | 90 (88 unitarios + 2 de interfaz) |
+| Casos ejecutados | 88 |
+| PASS | 88 |
+| FAIL | 0 |
+| NO EJECUTADO | 2 (interfaz) |
+| Casos ejecutados sobre el código desplegado | 0 |
+| Casos unitarios equivalentes al código de `main` | 74 de 88 |
+| Casos unitarios que difieren del código de `main` | 14 de 88 |
+| CA que requieren interfaz o integración (total o parcialmente) | 115 de 153 (72 de interfaz + 43 parciales) |
+| CA de interfaz o integración con un caso diseñado | 2 |
+
+Fuente de los totales ejecutados: [`vitest-resultados.json`](evidencias/unitarias/vitest-resultados.json).
+
+### Cumplimiento funcional
+
+```text
+Cumplimiento funcional (%) = casos PASS / casos ejecutados × 100
+```
+
+| Base de cálculo | Casos PASS / ejecutados | Cumplimiento |
+|---|---:|---:|
+| Casos unitarios sobre los módulos de reglas de esta rama | 88 / 88 | 100 % |
+| Casos sobre el código desplegado (`main`) | 0 / 0 | No calculable: no hay casos ejecutados |
+
+Los 2 casos de interfaz no ejecutados no cuentan como aprobados.
+
+### Cobertura de CA
+
+```text
+Cobertura de CA (%) = criterios con evidencia / total de criterios × 100
+```
+
+| Tipo de evidencia | CA | Cobertura |
+|---|---:|---:|
+| Regla verificada en los módulos de reglas (completa o parcial) | 81 / 153 | 52,9 % |
+| · Cubiertos por completo con pruebas unitarias | 38 / 153 | 24,8 % |
+| · Regla verificada, parte de interfaz pendiente | 43 / 153 | 28,1 % |
+| Evidencia sobre el código desplegado | 0 / 153 | 0 % |
+| Sin evidencia (requieren interfaz/integración) | 72 / 153 | 47,1 % |
 
 **Tipos de verificación usados en las tablas de criterios:**
 
-- **Prueba unitaria:** la suite de Vitest cubre todo lo que exige el criterio.
-- **Unitaria parcial · interfaz pendiente:** Vitest verifica la regla de negocio, pero el criterio también exige algo que solo se comprueba en la aplicación: un control habilitado o visible, una redirección, un mensaje en pantalla, el comportamiento de la sesión en el navegador, un registro guardado en Firebase o la consulta a RENIEC/SUNAT. Esa parte **no se ha probado**.
-- **Requiere interfaz/integración:** el criterio no tiene una regla aislada que probar con Vitest; se verifica solo en la aplicación.
+- **Prueba unitaria:** una prueba de Vitest cubre todo lo que exige el criterio.
+- **Unitaria parcial · interfaz pendiente:** Vitest verifica la regla, pero el criterio también exige algo que solo se comprueba en la aplicación: un control habilitado o visible, una redirección, un mensaje en pantalla, el comportamiento de la sesión, un registro guardado en Firebase o la consulta a RENIEC/SUNAT. Esa parte no se ha probado.
+- **Requiere interfaz/integración:** el criterio no tiene una regla aislada que probar con Vitest.
+
+Algunos criterios se cubren con un caso registrado en otra historia, porque la regla es compartida: HU-04/CA08 con CP-HU08-02, HU-04/CA11 con CP-HU03-08, HU-05/CA02 con CP-HU04-03 y CP-HU04-04, HU-09/CA06 con CP-HU03-04 y HU-11/CA09 con CP-HU12-03.
 
 ### Estado final
 
-**Suite de pruebas unitarias aprobada. Cumplimiento funcional integral de las 15 HU parcialmente verificado.** Este informe solo contiene resultados de pruebas unitarias; no se ejecutaron pruebas de interfaz ni de integración. Solo 38 criterios quedan cubiertos por completo. En los 43 criterios parciales se verificó la regla, pero falta observar su efecto en la aplicación. Por ejemplo, en HU-01/CA01 se verificó que la función rechaza un producto sin disponibilidad; para confirmar el criterio completo también se debe observar ese producto deshabilitado en el catálogo de caja.
-
-Los 43 criterios parciales y los 72 criterios de la última columna quedan pendientes de acreditación en este informe. Entre ellos están la actualización de un pedido entre cocina y caja y el uso único del enlace de recuperación. Para cerrar cada uno se debe vincular el CA con el caso de interfaz o integración correspondiente, su resultado observado y su estado. El porcentaje de cumplimiento funcional completo queda pendiente de esa revisión.
+**EN EJECUCIÓN.** Los 88 casos unitarios ejecutados pasaron, pero todavía no hay evidencia sobre el código que usa la aplicación: las pruebas apuntan a módulos paralelos, 14 casos difieren de `main` y no se ejecutó ninguna prueba de interfaz o integración. El estado no puede ser «APROBADO» ni «APROBADO CON OBSERVACIONES» hasta que las pruebas unitarias ejecuten el código real y se registren los casos de interfaz pendientes.
 
 ### Resultados por historia
 
-| Historia | Casos aprobados / ejecutados | CA documentados | CA cubiertos por pruebas unitarias | CA unitarios parciales (interfaz pendiente) | CA que requieren interfaz/integración |
-|---|---:|---:|---:|---:|---:|
-| HU-01 · Registrar pedido | 10/10 | 10 | 8 | 2 | 0 |
-| HU-02 · Emitir comprobante de pago | 10/10 | 14 | 2 | 6 | 6 |
-| HU-03 · Consultar pedidos | 10/10 | 15 | 5 | 5 | 5 |
-| HU-04 · Registrar reposición | 7/7 | 11 | 4 | 2 | 5 |
-| HU-05 · Solicitar devolución | 7/7 | 10 | 5 | 2 | 3 |
-| HU-06 · Procesar devolución | 6/6 | 11 | 2 | 3 | 6 |
-| HU-07 · Gestionar disponibilidad de productos | 2/2 | 8 | 0 | 1 | 7 |
-| HU-08 · Visualizar pedidos en cocina | 3/3 | 9 | 2 | 1 | 6 |
-| HU-09 · Actualizar estado de productos | 6/6 | 11 | 3 | 2 | 6 |
-| HU-10 · Gestionar usuarios | 6/6 | 9 | 1 | 3 | 5 |
-| HU-11 · Gestionar productos | 5/5 | 9 | 1 | 3 | 5 |
-| HU-12 · Consultar ganancias e incidencias | 4/4 | 14 | 5 | 1 | 8 |
-| HU-13 · Iniciar Sesión | 8/8 | 10 | 0 | 8 | 2 |
-| HU-14 · Cerrar Sesión | 2/2 | 5 | 0 | 2 | 3 |
-| HU-15 · Recuperar Contraseña (Admin) | 2/2 | 7 | 0 | 2 | 5 |
-| **Total** | **88/88** | **153** | **38** | **43** | **72** |
+| Historia | Diseñados | Ejecutados | PASS | FAIL | NO EJECUTADO | Difieren de `main` | CA | CA unitarios | CA parciales | CA interfaz |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| HU-01 · Registrar pedido | 10 | 10 | 10 | 0 | 0 | 2 | 10 | 8 | 2 | 0 |
+| HU-02 · Emitir comprobante de pago | 10 | 10 | 10 | 0 | 0 | 1 | 14 | 2 | 6 | 6 |
+| HU-03 · Consultar pedidos | 11 | 10 | 10 | 0 | 1 | 0 | 15 | 5 | 5 | 5 |
+| HU-04 · Registrar reposición | 7 | 7 | 7 | 0 | 0 | 0 | 11 | 4 | 2 | 5 |
+| HU-05 · Solicitar devolución | 7 | 7 | 7 | 0 | 0 | 0 | 10 | 5 | 2 | 3 |
+| HU-06 · Procesar devolución | 6 | 6 | 6 | 0 | 0 | 0 | 11 | 2 | 3 | 6 |
+| HU-07 · Gestionar disponibilidad de productos | 2 | 2 | 2 | 0 | 0 | 1 | 8 | 0 | 1 | 7 |
+| HU-08 · Visualizar pedidos en cocina | 3 | 3 | 3 | 0 | 0 | 1 | 9 | 2 | 1 | 6 |
+| HU-09 · Actualizar estado de productos | 6 | 6 | 6 | 0 | 0 | 0 | 11 | 3 | 2 | 6 |
+| HU-10 · Gestionar usuarios | 6 | 6 | 6 | 0 | 0 | 0 | 9 | 1 | 3 | 5 |
+| HU-11 · Gestionar productos | 5 | 5 | 5 | 0 | 0 | 3 | 9 | 1 | 3 | 5 |
+| HU-12 · Consultar ganancias e incidencias | 4 | 4 | 4 | 0 | 0 | 1 | 14 | 5 | 1 | 8 |
+| HU-13 · Iniciar Sesión | 8 | 8 | 8 | 0 | 0 | 2 | 10 | 0 | 8 | 2 |
+| HU-14 · Cerrar Sesión | 3 | 2 | 2 | 0 | 1 | 2 | 5 | 0 | 2 | 3 |
+| HU-15 · Recuperar Contraseña (Admin) | 2 | 2 | 2 | 0 | 0 | 1 | 7 | 0 | 2 | 5 |
+| **Total** | **90** | **88** | **88** | **0** | **2** | **14** | **153** | **38** | **43** | **72** |
+
+## Correspondencia con el código desplegado
+
+Cada caso unitario se comparó manualmente con el código de `main` (commit `4ca2a77`). La comparación no es una ejecución: indica si la regla del módulo de pruebas se comporta como la regla que aplica la página publicada. Los 74 casos no listados aquí son equivalentes.
+
+| Ref. | Caso | Lo que espera la prueba | Lo que hace el código de `main` | Ubicación en `main` |
+|---|---|---|---|---|
+| D-01 | CP-HU01-05 | Redondea el total a 2 decimales al calcularlo (S/ 34.51). | Guarda el total sin redondear (34.505) y solo lo redondea al mostrarlo. | `public/cajera/registrar-pedido.js` (cálculo del carrito y `pedidoDraft.total`) |
+| D-02 | CP-HU01-07 | Rechaza un pago híbrido con un solo medio aunque la suma sea exacta. | Solo exige que la suma sea igual al total; acepta un único medio. | `public/cajera/registrar-pedido.js` (`validarFormulario`) |
+| D-03 | CP-HU02-08 | Exige domicilio fiscal para emitir factura. | Exige RUC de 11 dígitos y razón social; no revisa el domicilio. | `public/cajera/emitir-comprobante.js` (`validarFormulario`) |
+| D-04 | CP-HU07-02 | Comprueba que no se modifique el objeto original del producto. | Actualiza la disponibilidad directamente en Firestore; no hay objeto equivalente. | `public/shared/db.js` (`updateProductoDisponibilidad`) |
+| D-05 | CP-HU08-03 | Ordena los pedidos en preparación por `fechaTomado`. | Ordena por `fechaRegistro` dentro de cada grupo. | `public/shared/db.js` (`onPedidosCocina`) |
+| D-06 | CP-HU11-02 | Rechaza un tipo de producto desconocido. | Normaliza cualquier tipo: si no reconoce «servicio» o «inmediato», lo guarda como «Con preparación». | `public/shared/db.js` (`crearProducto`) y `public/shared/utils.js` (`normalizarTipo`) |
+| D-07 | CP-HU11-03 | Detecta duplicados ignorando también los espacios internos repetidos. | Solo aplica `trim()` y minúsculas; «Hamburguesa  Royal» y «Hamburguesa Royal» se consideran distintos. | `public/shared/db.js` (`crearProducto`, `actualizarProducto`) |
+| D-08 | CP-HU11-05 | Rechaza cualquier tipo distinto de los dos definidos. | Normaliza el tipo recibido (igual que D-06). | `public/shared/utils.js` (`normalizarTipo`) |
+| D-09 | CP-HU12-03 | Excluye los productos de reposición de las ventas por producto. | Suma los productos de las reposiciones a su precio en las ventas por producto, aunque el pedido de reposición tenga total S/ 0.00. | `public/admin/reportes.js` (agrupación `ventasPorProductoMap`) |
+| D-10 | CP-HU13-07 | Mantiene la sesión mientras el token registrado coincide. | No existe token de sesión; la sesión depende de Firebase Authentication y `sessionStorage`. | `public/shared/auth.js` |
+| D-11 | CP-HU13-08 | Invalida la sesión anterior cuando cambia el token. | No existe ese mecanismo: no se cierra la sesión de otro dispositivo. | `public/shared/auth.js` |
+| D-12 | CP-HU14-01 | Una sesión sin token deja de ser válida. | El cierre usa `signOut` de Firebase y limpia `sessionStorage`. | `public/shared/auth.js` (`logout`, `requireAuth`) |
+| D-13 | CP-HU14-02 | Cerrar una cuenta no invalida el token de otra. | No hay tokens; cada navegador mantiene su propia sesión de Firebase. | `public/shared/auth.js` |
+| D-14 | CP-HU15-02 | No ofrece recuperación a `cajera01@burger.local`. | Muestra «¿Olvidaste tu contraseña?» con cualquier identificador que contenga `@`, incluido `@burger.local`. | `public/login/login.js` |
+
+## Diferencias entre la documentación y el código
+
+Se registran sin corregir el producto. Mientras el equipo no decida, las pruebas que se reconecten al código real usarán el comportamiento implementado.
+
+| Ref. | HU / CA | Documentación | Código de `main` |
+|---|---|---|---|
+| DC-01 | HU-05 / CA05 y CA06 | El teléfono debe tener 9 dígitos numéricos. | Además exige que empiece en 9 (`public/cajera/consultar-pedidos.js`). Las pruebas CP-HU05-04 y CP-HU05-06 siguen al código. |
+| DC-02 | HU-11 / CA02 | El nombre único ignora mayúsculas y espacios de más. | Ignora los espacios al inicio y al final, pero no los repetidos en medio (ver D-07). |
+| DC-03 | HU-12 / CA04 y CA06 | Las reposiciones sin costo no incrementan las ventas. | El total de ventas no las incluye, pero las ventas por producto sí suman sus unidades y montos (ver D-09). |
+| DC-04 | HU-15 / CA01 y CA07 | La recuperación de contraseña solo está disponible para el administrador. | La opción aparece con cualquier identificador que contenga `@` (ver D-14). |
+| DC-05 | HU-13 / CA09 y HU-15 / CA06 | Una cuenta solo puede tener una sesión activa; la sesión anterior se cierra. | No hay control de sesión única (ver D-10 y D-11). |
 
 ## HU-01: Registrar pedido
 
@@ -86,22 +159,34 @@ Como cajera, quiero registrar un pedido con los productos, cantidades y modalida
 | CA09 | **Registro completo:** el pedido solo se registra cuando todos los campos obligatorios están completos. | Prueba unitaria |
 | CA10 | **Resultado del registro:** al registrarse, el pedido queda con su total y modalidad de pago definidos, listo para emitir su comprobante (ver HU-02). El pedido aún no es visible para el área de cocina. | Unitaria parcial · interfaz pendiente |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/pedido-rules.js`: `esProductoDisponible`, `esCantidadValida`, `esDetalleValido`, `calcularTotalPedido`, `esModalidadPagoValida`, `esPagoHibridoValido`, `validarBorradorPedido`, `crearBorradorPedido` |
+| Responsabilidades | Validar productos, cantidades, detalle, modalidad y pago híbrido; calcular el total; crear el borrador del pedido. |
+| Código equivalente en la aplicación publicada | `public/cajera/registrar-pedido.js` (reglas dentro de los listeners del DOM) |
+| Colaboraciones en la aplicación | DOM del formulario, `sessionStorage` (borrador) y Firestore (catálogo en tiempo real con `onProductosChange`). |
+| Entradas | Carrito (producto y cantidad), detalle, modalidad y montos híbridos. |
+| Salidas | Booleanos de validez, lista de errores, total numérico y objeto borrador. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-01-registrar-pedido.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU01-01 / CA01 | permite disponibles y rechaza no disponibles | Producto con `disponible=true` y otro con `false` | Permite el primero y rechaza el segundo | Disponible → sí; no disponible → no. | Aprobada |
-| CP-HU01-02 / CA02 | rechaza un pedido sin productos | Arreglo de productos vacío | Devuelve `SIN_PRODUCTOS` | `SIN_PRODUCTOS` | Aprobada |
-| CP-HU01-03 / CA03 | acepta cantidades 1 y 10, pero rechaza 0 y 11 | Cantidades 1, 10, 0 y 11 | Acepta 1 y 10; rechaza 0 y 11 | 1 y 10 → `true`; 0 y 11 → `false`. | Aprobada |
-| CP-HU01-04 / CA04 | acepta detalle opcional hasta 300 caracteres | Detalle vacío, 300 y 301 caracteres | Acepta hasta 300 y rechaza 301 | Vacío y 300 → `true`; 301 → `false`. | Aprobada |
-| CP-HU01-05 / CA05 | calcula precio por cantidad y redondea | 2 × S/15 y 1 × S/4.505 | Total redondeado de S/34.51 | S/ 34.51 | Aprobada |
-| CP-HU01-06 / CA06 | acepta solo las cinco modalidades definidas | Efectivo, Yape, Plin, Transferencia, Híbrido y Tarjeta | Acepta las cinco modalidades definidas y rechaza Tarjeta | Las cinco modalidades dieron `true`; Tarjeta dio `false`. | Aprobada |
-| CP-HU01-07 / CA07 | exige dos medios y suma híbrida exacta | Total S/15; combinaciones 10+5, 15 y 10+4 | Solo acepta dos medios cuya suma sea exacta | 10 + 5 → válido; 15 solo y 10 + 4 → inválidos. | Aprobada |
-| CP-HU01-08 / CA08 | registra la modalidad declarada sin verificación externa | Pedido pagado con Yape | El borrador conserva la modalidad declarada | `modalidadPago = Yape` | Aprobada |
-| CP-HU01-09 / CA09 | rechaza campos obligatorios incompletos | Producto válido y modalidad vacía | Devuelve `MODALIDAD_INVALIDA` | `valido = false` y `MODALIDAD_INVALIDA` | Aprobada |
-| CP-HU01-10 / CA10 | crea el borrador con total, pago y estado inicial | Dos hamburguesas a S/15, Efectivo | Borrador total S/30, pago Efectivo y estado Pendiente | S/ 30, Efectivo y Pendiente; dos unidades de p1. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU01-01 | CA01 | permite disponibles y rechaza no disponibles | Producto con `disponible=true` y otro con `false` | Permite el primero y rechaza el segundo | Disponible → sí; no disponible → no. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU01-02 | CA02 | rechaza un pedido sin productos | Arreglo de productos vacío | Devuelve `SIN_PRODUCTOS` | `SIN_PRODUCTOS` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU01-03 | CA03 | acepta cantidades 1 y 10, pero rechaza 0 y 11 | Cantidades 1, 10, 0 y 11 | Acepta 1 y 10; rechaza 0 y 11 | 1 y 10 → `true`; 0 y 11 → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU01-04 | CA04 | acepta detalle opcional hasta 300 caracteres | Detalle vacío, 300 y 301 caracteres | Acepta hasta 300 y rechaza 301 | Vacío y 300 → `true`; 301 → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU01-05 | CA05 | calcula precio por cantidad y redondea | 2 × S/15 y 1 × S/4.505 | Total redondeado de S/34.51 | S/ 34.51 | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-01) |
+| CP-HU01-06 | CA06 | acepta solo las cinco modalidades definidas | Efectivo, Yape, Plin, Transferencia, Híbrido y Tarjeta | Acepta las cinco modalidades definidas y rechaza Tarjeta | Las cinco modalidades dieron `true`; Tarjeta dio `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU01-07 | CA07 | exige dos medios y suma híbrida exacta | Total S/15; combinaciones 10+5, 15 y 10+4 | Solo acepta dos medios cuya suma sea exacta | 10 + 5 → válido; 15 solo y 10 + 4 → inválidos. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-02) |
+| CP-HU01-08 | CA08 | registra la modalidad declarada sin verificación externa | Pedido pagado con Yape | El borrador conserva la modalidad declarada | `modalidadPago = Yape` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU01-09 | CA09 | rechaza campos obligatorios incompletos | Producto válido y modalidad vacía | Devuelve `MODALIDAD_INVALIDA` | `valido = false` y `MODALIDAD_INVALIDA` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU01-10 | CA10 | crea el borrador con total, pago y estado inicial | Dos hamburguesas a S/15, Efectivo | Borrador total S/30, pago Efectivo y estado Pendiente | S/ 30, Efectivo y Pendiente; dos unidades de p1. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
 
 ## HU-02: Emitir comprobante de pago
 
@@ -135,22 +220,34 @@ Como cajera, quiero emitir la boleta o factura de un pedido ya registrado, valid
 | CA13 | **Datos mínimos comunes:** todo comprobante incluye datos del emisor, serie y correlativo, fecha de emisión, detalle de productos con cantidad y precio, importe total y modalidad de pago registrada en HU-01. | Requiere interfaz/integración |
 | CA14 | **Habilitación para cocina:** al emitirse el comprobante, el pedido pasa a estado *Pendiente* y se hace visible en la pantalla de cocina (ver HU-03). | Requiere interfaz/integración |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/comprobante-rules.js`: `esTipoComprobanteValido`, `puedeEmitirBoletaSimple`, `esDniValido`, `esRucValido`, `empresaAptaParaFactura`, `calcularDesgloseFactura`, `generarNumeroComprobante`, `validarEmision`, `crearDatosCliente` |
+| Responsabilidades | Validar tipo de comprobante, límite de boleta simple, DNI, RUC y estado de la empresa; calcular IGV; formar serie y correlativo. |
+| Código equivalente en la aplicación publicada | `public/cajera/emitir-comprobante.js` y `public/shared/db.js` (`incrementCorrelativo`, `registrarPedido`) |
+| Colaboraciones en la aplicación | DOM, servicio de consulta DNI/RUC (Google Apps Script), Firestore (configuración y correlativos). |
+| Entradas | Total, tipo y variante de comprobante, DNI, RUC, razón social y domicilio. |
+| Salidas | Booleanos, lista de errores, desglose de IGV, número de comprobante y datos del cliente. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-02-emitir-comprobante.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU02-01 / CA03 | acepta exactamente boleta o factura | Boleta, Factura y Ticket | Acepta Boleta/Factura y rechaza Ticket | `true`, `true`, `false` | Aprobada |
-| CP-HU02-02 / CA04 | valida las dos variantes de boleta | Boleta simple y boleta con DNI válido | Ambas variantes resultan válidas | Ambas validaciones devolvieron `true`. | Aprobada |
-| CP-HU02-03 / CA05 y CA06 | aplican el límite exacto de S/ 700 | Totales S/700 y S/700.01 | Permite boleta simple solo hasta S/700 | S/ 700 → `true`; S/ 700.01 → `false`. | Aprobada |
-| CP-HU02-04 / CA07 | acepta DNI de ocho dígitos y rechaza formatos inválidos | DNI 12345678, 1234567 y 1234567A | Acepta exactamente ocho dígitos | Solo `12345678` dio `true`. | Aprobada |
-| CP-HU02-05 / CA07 | exige DNI y nombre validados | DNI 123 y nombre vacío | Reporta DNI y nombre no validados | `DNI_INVALIDO` y `NOMBRE_NO_VALIDADO` | Aprobada |
-| CP-HU02-06 / CA05 | crea una boleta simple sin datos del cliente | Boleta simple de S/20 | Los datos del cliente son nulos | `null` | Aprobada |
-| CP-HU02-07 / CA09 | acepta RUC de once dígitos y empresa activa y habida | RUC de 11/10 dígitos y estados ACTIVO/BAJA | Valida longitud y condición ACTIVO-HABIDO | 11 dígitos y ACTIVO/HABIDO aceptados; 10 dígitos y BAJA rechazados. | Aprobada |
-| CP-HU02-08 / CA09 | exige datos completos del comprador | Factura con razón social y domicilio vacíos | Rechaza ambos datos faltantes | `RAZON_SOCIAL_NO_VALIDADA` y `DOMICILIO_NO_VALIDADO` | Aprobada |
-| CP-HU02-09 / CA10 | calcula valor de venta e IGV del 18 por ciento | Total S/118 | Valor venta S/100 e IGV S/18 | Base 100, IGV 18, total 118. | Aprobada |
-| CP-HU02-10 / CA12 | genera serie y correlativo automático | Serie B001 y correlativo 25 | Genera B001-000025 | `B001-000025` | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU02-01 | CA03 | acepta exactamente boleta o factura | Boleta, Factura y Ticket | Acepta Boleta/Factura y rechaza Ticket | `true`, `true`, `false` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU02-02 | CA04 | valida las dos variantes de boleta | Boleta simple y boleta con DNI válido | Ambas variantes resultan válidas | Ambas validaciones devolvieron `true`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU02-03 | CA05 y CA06 | aplican el límite exacto de S/ 700 | Totales S/700 y S/700.01 | Permite boleta simple solo hasta S/700 | S/ 700 → `true`; S/ 700.01 → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU02-04 | CA07 | acepta DNI de ocho dígitos y rechaza formatos inválidos | DNI 12345678, 1234567 y 1234567A | Acepta exactamente ocho dígitos | Solo `12345678` dio `true`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU02-05 | CA07 | exige DNI y nombre validados | DNI 123 y nombre vacío | Reporta DNI y nombre no validados | `DNI_INVALIDO` y `NOMBRE_NO_VALIDADO` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU02-06 | CA05 | crea una boleta simple sin datos del cliente | Boleta simple de S/20 | Los datos del cliente son nulos | `null` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU02-07 | CA09 | acepta RUC de once dígitos y empresa activa y habida | RUC de 11/10 dígitos y estados ACTIVO/BAJA | Valida longitud y condición ACTIVO-HABIDO | 11 dígitos y ACTIVO/HABIDO aceptados; 10 dígitos y BAJA rechazados. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU02-08 | CA09 | exige datos completos del comprador | Factura con razón social y domicilio vacíos | Rechaza ambos datos faltantes | `RAZON_SOCIAL_NO_VALIDADA` y `DOMICILIO_NO_VALIDADO` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-03) |
+| CP-HU02-09 | CA10 | calcula valor de venta e IGV del 18 por ciento | Total S/118 | Valor venta S/100 e IGV S/18 | Base 100, IGV 18, total 118. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU02-10 | CA12 | genera serie y correlativo automático | Serie B001 y correlativo 25 | Genera B001-000025 | `B001-000025` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
 
 ## HU-03: Consultar pedidos
 
@@ -185,22 +282,35 @@ Como cajera, quiero consultar los pedidos del día y ver el estado general de ca
 | CA14 | **Consulta únicamente:** el registro de devoluciones y reposiciones se define en historias de usuario aparte. | Requiere interfaz/integración |
 | CA15 | **Cierre de la incidencia:** cada pedido original admite una única solución inicial (reposición o devolución). Si la reposición entregada no satisface al cliente, se permite solicitar una devolución vinculada que cierra el caso; no se encadenan reposiciones. | Prueba unitaria |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/consulta-pedidos-rules.js`: `pedidosRecientes`, `filtrarPedidos`, `esDelDia`, `calcularEstadoPedido`, `puedeConfirmarEntrega`, `indicadorIncidencia`, `accionesIncidenciaPermitidas` |
+| Responsabilidades | Listar los diez pedidos más recientes, filtrar, limitar al día, calcular el estado general, habilitar la entrega y las incidencias. |
+| Código equivalente en la aplicación publicada | `public/cajera/consultar-pedidos.js` y `public/shared/db.js` |
+| Colaboraciones en la aplicación | DOM y Firestore en tiempo real (pedidos del día). |
+| Entradas | Lista de pedidos, texto de búsqueda, fechas y estados de productos. |
+| Salidas | Listas filtradas u ordenadas, estado general, indicador y acciones permitidas. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-03-consultar-pedidos.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU03-01 / CA01 | devuelve como máximo los diez pedidos más recientes | Doce pedidos con fechas ascendentes | Devuelve los diez más recientes en orden descendente | 10 pedidos; primero el ID 11. | Aprobada |
-| CP-HU03-02 / CA02 | filtra por comprobante o código | Comprobantes B001/F001 y códigos A01/A02 | Filtra por comprobante o código | F001 devolvió A02; #A01 devolvió A01. | Aprobada |
-| CP-HU03-03 / CA03 | distingue pedidos del día actual | Fecha del mismo día y del día anterior | Solo identifica como actual la primera | Mismo día → `true`; día anterior → `false`. | Aprobada |
-| CP-HU03-04 / CA05 | calcula los estados generales | Productos Pendiente, En preparación y Listo | Calcula Pendiente, En preparación o Listo | Pendiente, En preparación y Listo, respectivamente. | Aprobada |
-| CP-HU03-05 / CA06 y CA08 | solo permiten entregar un pedido listo | Pedidos Listo y En preparación | Solo habilita entrega para Listo | Listo → `true`; En preparación → `false`. | Aprobada |
-| CP-HU03-06 / CA10 | prioriza el indicador de devolución procesada | Pedido procesado y pedido con reposición | Prioriza Devolución procesada y muestra Con reposición | «Devolución procesada» y «Con reposición». | Aprobada |
-| CP-HU03-07 / CA11 | solo habilita incidencias en pedidos entregados | Pedidos Listo y Entregado | Solo el Entregado habilita incidencias | Listo → lista vacía; Entregado → reposición y devolución. | Aprobada |
-| CP-HU03-08 / CA11 | impide una segunda reposición | Reposición entregada | Solo permite devolución | Una acción permitida: devolución. | Aprobada |
-| CP-HU03-09 / CA12 | conserva el estado entregado al mostrar una incidencia | Pedido Entregado con reposición | Muestra indicador sin modificar Entregado | Indicador «Con reposición»; el objeto conservó Entregado. | Aprobada |
-| CP-HU03-10 / CA15 | cierra las acciones después de una solución inicial | Pedido con devolución o reposición previa | No ofrece una segunda solución inicial | Ambas consultas devolvieron listas vacías. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU03-01 | CA01 | devuelve como máximo los diez pedidos más recientes | Doce pedidos con fechas ascendentes | Devuelve los diez más recientes en orden descendente | 10 pedidos; primero el ID 11. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU03-02 | CA02 | filtra por comprobante o código | Comprobantes B001/F001 y códigos A01/A02 | Filtra por comprobante o código | F001 devolvió A02; #A01 devolvió A01. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU03-03 | CA03 | distingue pedidos del día actual | Fecha del mismo día y del día anterior | Solo identifica como actual la primera | Mismo día → `true`; día anterior → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU03-04 | CA05 | calcula los estados generales | Productos Pendiente, En preparación y Listo | Calcula Pendiente, En preparación o Listo | Pendiente, En preparación y Listo, respectivamente. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU03-05 | CA06 y CA08 | solo permiten entregar un pedido listo | Pedidos Listo y En preparación | Solo habilita entrega para Listo | Listo → `true`; En preparación → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU03-06 | CA10 | prioriza el indicador de devolución procesada | Pedido procesado y pedido con reposición | Prioriza Devolución procesada y muestra Con reposición | «Devolución procesada» y «Con reposición». | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU03-07 | CA11 | solo habilita incidencias en pedidos entregados | Pedidos Listo y Entregado | Solo el Entregado habilita incidencias | Listo → lista vacía; Entregado → reposición y devolución. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU03-08 | CA11 | impide una segunda reposición | Reposición entregada | Solo permite devolución | Una acción permitida: devolución. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU03-09 | CA12 | conserva el estado entregado al mostrar una incidencia | Pedido Entregado con reposición | Muestra indicador sin modificar Entregado | Indicador «Con reposición»; el objeto conservó Entregado. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU03-10 | CA15 | cierra las acciones después de una solución inicial | Pedido con devolución o reposición previa | No ofrece una segunda solución inicial | Ambas consultas devolvieron listas vacías. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| INT-HU03-CA07-01 | CA07 | caja recibe en tiempo real el cambio hecho por cocina | Pedido con una hamburguesa con preparación; caja y cocina en sesiones separadas | El mismo pedido pasa de «Pendiente» a «En preparación» en caja sin recargar | Pendiente de ejecución | NO EJECUTADO | Interfaz e integración | Playwright | Pendiente de definir | Pendiente | No aplica |
 
 ## HU-04: Registrar reposición
 
@@ -231,19 +341,31 @@ Como cajera, quiero registrar la reposición de uno o más productos de un pedid
 | CA10 | **Solo reemplazos:** el pedido de reposición contiene únicamente los productos de reemplazo. Productos adicionales se registran como un pedido nuevo e independiente. | Requiere interfaz/integración |
 | CA11 | **Sin segunda reposición:** no puede registrarse una nueva reposición sobre un pedido de reposición. Si el cliente no queda conforme después de recibirla, solo puede solicitar una devolución vinculada para cerrar el caso. | Prueba unitaria |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/incidencia-rules.js`: `puedeRegistrarIncidencia`, `unidadesReclamables`, `cantidadReclamoValida`, `motivoValido`, `puedeReponerProducto` |
+| Responsabilidades | Exigir pedido entregado, calcular unidades reclamables, validar motivo y observación, permitir solo el mismo producto disponible. |
+| Código equivalente en la aplicación publicada | `public/cajera/consultar-pedidos.js` (modal de reposición) y `public/shared/db.js` (`registrarReposicion`) |
+| Colaboraciones en la aplicación | DOM, Firestore (pedido original y nuevo pedido de reposición) y catálogo de productos. |
+| Entradas | Pedido, producto con unidades repuestas o devueltas, cantidad, motivo, observación y producto del catálogo. |
+| Salidas | Booleanos y número de unidades reclamables. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-04-registrar-reposicion.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU04-01 / CA01 | exige pedido entregado | Pedidos Entregado y Listo | Solo permite incidencia sobre Entregado | Entregado → `true`; Listo → `false`. | Aprobada |
-| CP-HU04-02 / CA01 | descuenta unidades ya atendidas | 3 unidades, 1 repuesta; reclamos de 2 y 3 | Quedan 2 reclamables; acepta 2 y rechaza 3 | 2 reclamables; se aceptaron 2 y se rechazaron 3. | Aprobada |
-| CP-HU04-03 / CA02 | valida motivo fijo y observación para Otro | Motivo fijo; Otro con observación larga/corta | Valida lista y mínimo de 10 caracteres para Otro | Motivo fijo y Otro con detalle suficiente aceptados; «Corto» rechazado. | Aprobada |
-| CP-HU04-04 / CA02 | limita la observación a 250 caracteres | Observaciones de 250 y 251 caracteres | Acepta 250 y rechaza 251 | 250 → `true`; 251 → `false`. | Aprobada |
-| CP-HU04-05 / CA03 | permite únicamente el mismo producto disponible | Mismo producto disponible y producto distinto | Solo permite el mismo producto | Mismo ID → `true`; producto distinto → `false`. | Aprobada |
-| CP-HU04-06 / CA04 | rechaza el producto original no disponible | Mismo producto con `disponible=false` | Rechaza la reposición | `false` | Aprobada |
-| CP-HU04-07 / CA01 | rechaza una cantidad de reposición igual a cero | Cantidades 1 y 0 sobre unidades disponibles | Acepta 1 y rechaza 0 | 1 → `true`; 0 → `false`. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU04-01 | CA01 | exige pedido entregado | Pedidos Entregado y Listo | Solo permite incidencia sobre Entregado | Entregado → `true`; Listo → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU04-02 | CA01 | descuenta unidades ya atendidas | 3 unidades, 1 repuesta; reclamos de 2 y 3 | Quedan 2 reclamables; acepta 2 y rechaza 3 | 2 reclamables; se aceptaron 2 y se rechazaron 3. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU04-03 | CA02 | valida motivo fijo y observación para Otro | Motivo fijo; Otro con observación larga/corta | Valida lista y mínimo de 10 caracteres para Otro | Motivo fijo y Otro con detalle suficiente aceptados; «Corto» rechazado. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU04-04 | CA02 | limita la observación a 250 caracteres | Observaciones de 250 y 251 caracteres | Acepta 250 y rechaza 251 | 250 → `true`; 251 → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU04-05 | CA03 | permite únicamente el mismo producto disponible | Mismo producto disponible y producto distinto | Solo permite el mismo producto | Mismo ID → `true`; producto distinto → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU04-06 | CA04 | rechaza el producto original no disponible | Mismo producto con `disponible=false` | Rechaza la reposición | `false` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU04-07 | CA01 | rechaza una cantidad de reposición igual a cero | Cantidades 1 y 0 sobre unidades disponibles | Acepta 1 y rechaza 0 | 1 → `true`; 0 → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
 
 ## HU-05: Solicitar devolución
 
@@ -273,19 +395,31 @@ Como cajera, quiero registrar la solicitud de devolución de uno o más producto
 | CA09 | **Visible para el administrador:** la solicitud queda disponible para ser procesada en la historia *Procesar devolución*. | Requiere interfaz/integración |
 | CA10 | **Devolución posterior a reposición:** puede solicitarse sobre un pedido de reposición ya entregado. El monto se toma de los productos pagados en el pedido original vinculado, pues la reposición tuvo costo S/ 0.00; esta devolución cierra el caso. | Requiere interfaz/integración |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/incidencia-rules.js`: `cantidadReclamoValida`, `calcularMontoDevolucion`, `telefonoPeruanoValido`, `cuentaBancariaValida`, `cciValido`, `validarDestinoDevolucion`, `validarSolicitudDevolucion` |
+| Responsabilidades | Limitar la cantidad reclamable, calcular el monto, validar modalidad, destino del reembolso y contacto. |
+| Código equivalente en la aplicación publicada | `public/cajera/consultar-pedidos.js` (modal de devolución) y `public/shared/db.js` (`solicitarDevolucion`) |
+| Colaboraciones en la aplicación | DOM y Firestore (colección de devoluciones y pedido asociado). |
+| Entradas | Productos y cantidades, modalidad, teléfono, cuenta o CCI, titular y contacto. |
+| Salidas | Monto, booleanos y lista de errores. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-05-solicitar-devolucion.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU05-01 / CA01 | limita la cantidad a las unidades reclamables | 2 unidades, 1 ya repuesta; reclamos 1 y 2 | Acepta 1 y rechaza 2 | 1 aceptada; 2 rechazadas. | Aprobada |
-| CP-HU05-02 / CA03 | calcula automáticamente el monto | 2 × S/15 y 1 × S/5 | Calcula S/35 | S/ 35 | Aprobada |
-| CP-HU05-03 / CA04 | rechaza modalidades distintas de Yape, Plin o Transferencia | Modalidad Efectivo | La rechaza como destino de devolución | Efectivo → `false`. | Aprobada |
-| CP-HU05-04 / CA05 | valida teléfono de billetera | Teléfonos 987654321 y 887654321 | Acepta celular peruano que inicia en 9 | 987654321 válido para Yape; 887654321 inválido. | Aprobada |
-| CP-HU05-05 / CA05 | valida cuenta o CCI para transferencia | Cuenta de 10 dígitos, CCI de 20 y cuenta de 3 | Acepta cuenta/CCI válidos y rechaza formato corto | Cuenta de 10 y CCI de 20 aceptados; cuenta de 3 rechazada. | Aprobada |
-| CP-HU05-06 / CA06 | exige datos de contacto completos | Contacto sin nombre y teléfono 123 | Reporta `CONTACTO_INVALIDO` | `CONTACTO_INVALIDO` | Aprobada |
-| CP-HU05-07 / CA07 | acepta una solicitud completa | Pedido entregado, producto, motivo, Yape y contacto válidos | Solicitud válida sin errores | `valido = true`, lista de errores vacía. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU05-01 | CA01 | limita la cantidad a las unidades reclamables | 2 unidades, 1 ya repuesta; reclamos 1 y 2 | Acepta 1 y rechaza 2 | 1 aceptada; 2 rechazadas. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU05-02 | CA03 | calcula automáticamente el monto | 2 × S/15 y 1 × S/5 | Calcula S/35 | S/ 35 | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU05-03 | CA04 | rechaza modalidades distintas de Yape, Plin o Transferencia | Modalidad Efectivo | La rechaza como destino de devolución | Efectivo → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU05-04 | CA05 | valida teléfono de billetera | Teléfonos 987654321 y 887654321 | Acepta celular peruano que inicia en 9 | 987654321 válido para Yape; 887654321 inválido. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU05-05 | CA05 | valida cuenta o CCI para transferencia | Cuenta de 10 dígitos, CCI de 20 y cuenta de 3 | Acepta cuenta/CCI válidos y rechaza formato corto | Cuenta de 10 y CCI de 20 aceptados; cuenta de 3 rechazada. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU05-06 | CA06 | exige datos de contacto completos | Contacto sin nombre y teléfono 123 | Reporta `CONTACTO_INVALIDO` | `CONTACTO_INVALIDO` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU05-07 | CA07 | acepta una solicitud completa | Pedido entregado, producto, motivo, Yape y contacto válidos | Solicitud válida sin errores | `valido = true`, lista de errores vacía. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
 
 ## HU-06: Procesar devolución
 
@@ -316,18 +450,30 @@ Como administrador, quiero ver las solicitudes de devolución pendientes y regis
 | CA10 | **No reversible:** una vez marcada como *Procesada*, no puede volver a *Solicitada* ni anularse. | Prueba unitaria |
 | CA11 | **Emisión de Nota de Crédito Electrónica (SUNAT):** al registrar el reembolso, el sistema genera automáticamente la Nota de Crédito Electrónica asociada al comprobante original (serie BC01 para boletas o FC01 para facturas), clasificada según el Catálogo N.° 09 de SUNAT en *06 - Devolución total* o *07 - Devolución por ítem (parcial)*. El documento desglosa ítems devueltos, valor venta, 18% de IGV e importe total, incluye la leyenda académica "Documento de demostración – sin validez tributaria", y queda disponible para su visualización e impresión oficial en PDF. | Unitaria parcial · interfaz pendiente |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/incidencia-rules.js`: `validarProcesamientoDevolucion`, `clasificarNotaCredito` |
+| Responsabilidades | Exigir comprobante adjunto y destino válido, impedir reprocesar y clasificar la nota de crédito (06 o 07). |
+| Código equivalente en la aplicación publicada | `public/admin/devoluciones.js`, `public/admin/nota-credito.js` y `public/shared/db.js` (`procesarDevolucion`) |
+| Colaboraciones en la aplicación | DOM, carga de archivo, Firestore (devolución, pedidos y correlativo de nota de crédito). |
+| Entradas | Estado de la solicitud, archivo, modalidad, destino, monto del pedido y monto devuelto. |
+| Salidas | Lista de errores y clasificación de la nota de crédito. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-06-procesar-devolucion.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU06-01 / CA03 | acepta comprobante adjunto y destino válido | Solicitud, voucher.pdf y destino Yape válido | Procesamiento válido | `valido = true`, lista de errores vacía. | Aprobada |
-| CP-HU06-02 / CA04 | rechaza procesamiento sin comprobante | Solicitud sin archivo | Reporta `COMPROBANTE_OBLIGATORIO` | `COMPROBANTE_OBLIGATORIO` | Aprobada |
-| CP-HU06-03 / CA07 | valida el destino corregido | Transferencia con cuenta 123 | Reporta `DESTINO_INVALIDO` | `DESTINO_INVALIDO` | Aprobada |
-| CP-HU06-04 / CA10 | impide reprocesar una devolución | Estado Procesada con voucher | Reporta `YA_PROCESADA` | `YA_PROCESADA` | Aprobada |
-| CP-HU06-05 / CA11 | clasifica devolución total con código 06 | Pedido S/30 y devolución S/30 | Nota de crédito código 06 total | `codigo = 06`, `esTotal = true` | Aprobada |
-| CP-HU06-06 / CA11 | clasifica devolución parcial con código 07 | Pedido S/30 y devolución S/15 | Nota de crédito código 07 parcial | `codigo = 07`, `esTotal = false` | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU06-01 | CA03 | acepta comprobante adjunto y destino válido | Solicitud, voucher.pdf y destino Yape válido | Procesamiento válido | `valido = true`, lista de errores vacía. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU06-02 | CA04 | rechaza procesamiento sin comprobante | Solicitud sin archivo | Reporta `COMPROBANTE_OBLIGATORIO` | `COMPROBANTE_OBLIGATORIO` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU06-03 | CA07 | valida el destino corregido | Transferencia con cuenta 123 | Reporta `DESTINO_INVALIDO` | `DESTINO_INVALIDO` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU06-04 | CA10 | impide reprocesar una devolución | Estado Procesada con voucher | Reporta `YA_PROCESADA` | `YA_PROCESADA` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU06-05 | CA11 | clasifica devolución total con código 06 | Pedido S/30 y devolución S/30 | Nota de crédito código 06 total | `codigo = 06`, `esTotal = true` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU06-06 | CA11 | clasifica devolución parcial con código 07 | Pedido S/30 y devolución S/15 | Nota de crédito código 07 parcial | `codigo = 07`, `esTotal = false` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
 
 ## HU-07: Gestionar disponibilidad de productos
 
@@ -355,14 +501,26 @@ Como área de cocina, quiero marcar cada producto del menú como disponible o no
 | CA07 | **Solo área de cocina:** únicamente el rol de cocina cambia la disponibilidad. La cajera y el administrador solo la consultan; crear o eliminar productos del catálogo corresponde al administrador, en otra historia. | Requiere interfaz/integración |
 | CA08 | **Todos los productos visibles:** el listado no se filtra ni se pagina; cocina ve todos los productos a la vez. | Requiere interfaz/integración |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/cocina-rules.js`: `alternarDisponibilidad` |
+| Responsabilidades | Alternar un producto entre disponible y no disponible. |
+| Código equivalente en la aplicación publicada | `public/cocina/disponibilidad.js` y `public/shared/db.js` (`updateProductoDisponibilidad`) |
+| Colaboraciones en la aplicación | DOM y Firestore (catálogo en tiempo real). |
+| Entradas | Producto con su disponibilidad. |
+| Salidas | Producto con la disponibilidad invertida. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-07-disponibilidad.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU07-01 / CA02 | alterna de disponible a no disponible | Producto disponible | Devuelve una copia no disponible | p1 pasó a `disponible = false` en la copia. | Aprobada |
-| CP-HU07-02 / CA02 | cambia el estado sin modificar el objeto original | Objeto original disponible | No muta el objeto original | El original conservó `true`; la función devolvió otro objeto. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU07-01 | CA02 | alterna de disponible a no disponible | Producto disponible | Devuelve una copia no disponible | p1 pasó a `disponible = false` en la copia. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU07-02 | CA02 | cambia el estado sin modificar el objeto original | Objeto original disponible | No muta el objeto original | El original conservó `true`; la función devolvió otro objeto. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-04) |
 
 ## HU-08: Visualizar pedidos en cocina
 
@@ -391,15 +549,27 @@ Como área de cocina, quiero ver los pedidos en curso con sus productos y cantid
 | CA08 | **Solo lectura de datos del pedido:** desde esta historia, cocina solo visualiza los pedidos; el cambio de estado de los productos se define en otra historia. | Requiere interfaz/integración |
 | CA09 | **Sin historial:** no se muestran pedidos entregados ni de días anteriores. | Requiere interfaz/integración |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/cocina-rules.js`: `pedidoVisibleEnCocina`, `ordenarColaCocina` |
+| Responsabilidades | Decidir qué pedidos ve cocina y ordenar la cola. |
+| Código equivalente en la aplicación publicada | `public/shared/db.js` (`onPedidosCocina`) y `public/cocina/pedidos.js` |
+| Colaboraciones en la aplicación | Firestore en tiempo real y DOM. |
+| Entradas | Pedidos con estado general, marca de reposición y fechas. |
+| Salidas | Booleano de visibilidad y lista ordenada. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-08-pedidos-cocina.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU08-01 / CA01 | muestra pendientes, en preparación y listos, no entregados | Estados Pendiente, En preparación, Listo y Entregado | Muestra los tres primeros y oculta Entregado | `true`, `true`, `true`, `false` | Aprobada |
-| CP-HU08-02 / CA03 | prioriza en preparación, reposición y pendiente | Pedido normal, reposición y pedido en preparación | Ordena en preparación, reposición y normal | curso → repo → normal | Aprobada |
-| CP-HU08-03 / CA04 | conserva el orden de los pedidos en preparación | Dos pedidos en preparación con distintas horas y reposición nueva | Conserva el orden de toma antes de la reposición | primero → segundo → repo | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU08-01 | CA01 | muestra pendientes, en preparación y listos, no entregados | Estados Pendiente, En preparación, Listo y Entregado | Muestra los tres primeros y oculta Entregado | `true`, `true`, `true`, `false` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU08-02 | CA03 | prioriza en preparación, reposición y pendiente | Pedido normal, reposición y pedido en preparación | Ordena en preparación, reposición y normal | curso → repo → normal | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU08-03 | CA04 | conserva el orden de los pedidos en preparación | Dos pedidos en preparación con distintas horas y reposición nueva | Conserva el orden de toma antes de la reposición | primero → segundo → repo | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-05) |
 
 ## HU-09: Actualizar estado de productos
 
@@ -430,18 +600,30 @@ Como área de cocina, quiero actualizar el estado de cada producto dentro de un 
 | CA10 | **Solo pedidos visibles en cocina:** cocina solo puede cambiar estados de pedidos en *Pendiente*, *En preparación* o *Listo*. Un pedido *Entregado* ya no aparece en su pantalla y no puede modificarse. | Requiere interfaz/integración |
 | CA11 | **Sin confirmación de entrega:** cocina no puede marcar un pedido como *Entregado*; esa acción es exclusiva de la cajera, una vez que el pedido está *Listo*. | Requiere interfaz/integración |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/cocina-rules.js`: `siguienteEstadoProducto`, `avanzarProducto`, `puedeIniciarPreparacionGeneral`, `iniciarPreparacionGeneral` |
+| Responsabilidades | Avanzar el estado según el tipo de producto, impedir saltos y retrocesos, iniciar la preparación general. |
+| Código equivalente en la aplicación publicada | `public/cocina/pedidos.js` y `public/shared/db.js` (`updatePedidoProductos`) |
+| Colaboraciones en la aplicación | DOM y Firestore (estado de productos y estado general). |
+| Entradas | Producto o lista de productos con tipo y estado. |
+| Salidas | Siguiente estado, productos actualizados, estado general o error. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-09-estado-productos.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU09-01 / CA01 | aplica ciclo completo a productos con preparación | Producto Con preparación en Pendiente y En preparación | Avanza secuencialmente a En preparación y Listo | Pendiente → En preparación; En preparación → Listo. | Aprobada |
-| CP-HU09-02 / CA01 | envía servicios inmediatos directamente a Listo | Servicio inmediato Pendiente | Avanza directamente a Listo | Pendiente → Listo. | Aprobada |
-| CP-HU09-03 / CA02 | impide saltar o retroceder estados | Producto Listo | No obtiene siguiente estado ni puede avanzar | Siguiente estado `null`; avanzar lanzó una excepción. | Aprobada |
-| CP-HU09-04 / CA04 | habilita acción general solo al inicio | Preparados todos Pendientes y uno ya iniciado | Solo habilita la acción al inicio | Todos pendientes → `true`; uno iniciado → `false`. | Aprobada |
-| CP-HU09-05 / CA04 | inicia preparados sin afectar servicios inmediatos | Preparado Pendiente y servicio inmediato Pendiente | Solo cambia el preparado y recalcula En preparación | Estados individuales En preparación y Pendiente; estado general En preparación. | Aprobada |
-| CP-HU09-06 / CA09 | mantiene un producto listo sin retroceso | Servicio inmediato Listo | No permite retroceso | Siguiente estado `null`. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU09-01 | CA01 | aplica ciclo completo a productos con preparación | Producto Con preparación en Pendiente y En preparación | Avanza secuencialmente a En preparación y Listo | Pendiente → En preparación; En preparación → Listo. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU09-02 | CA01 | envía servicios inmediatos directamente a Listo | Servicio inmediato Pendiente | Avanza directamente a Listo | Pendiente → Listo. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU09-03 | CA02 | impide saltar o retroceder estados | Producto Listo | No obtiene siguiente estado ni puede avanzar | Siguiente estado `null`; avanzar lanzó una excepción. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU09-04 | CA04 | habilita acción general solo al inicio | Preparados todos Pendientes y uno ya iniciado | Solo habilita la acción al inicio | Todos pendientes → `true`; uno iniciado → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU09-05 | CA04 | inicia preparados sin afectar servicios inmediatos | Preparado Pendiente y servicio inmediato Pendiente | Solo cambia el preparado y recalcula En preparación | Estados individuales En preparación y Pendiente; estado general En preparación. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU09-06 | CA09 | mantiene un producto listo sin retroceso | Servicio inmediato Listo | No permite retroceso | Siguiente estado `null`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
 
 ## HU-10: Gestionar usuarios
 
@@ -470,18 +652,30 @@ Como administrador, quiero crear y eliminar las cuentas de cajera y de cocina, p
 | CA08 | **Historial intacto:** eliminar o recrear una cuenta no elimina ni modifica los pedidos, reposiciones o devoluciones ya registrados. Esos registros conservan el nombre de usuario que los generó, como un dato de texto, sin depender de que la cuenta siga existiendo. Si el nombre de usuario se reutiliza, los registros antiguos y nuevos mostrarán el mismo texto, sin distinguir que se trató de personas distintas. | Requiere interfaz/integración |
 | CA09 | **Sin recuperación propia:** cajera y cocina no tienen recuperación de contraseña; si la olvidan, el administrador elimina su cuenta y crea una nueva. | Unitaria parcial · interfaz pendiente |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/admin-rules.js`: `puedeCrearRol`, `usuarioOperativoValido`, `passwordOperativaValida`, `emailOperativo`; `public/shared/auth-rules.js`: `puedeRecuperarPassword` |
+| Responsabilidades | Limitar una cuenta por rol, validar usuario y contraseña, formar el correo corporativo. |
+| Código equivalente en la aplicación publicada | `public/admin/usuarios.js` y `public/shared/db.js` (`crearCuentaOperativa`, `eliminarCuentaOperativa`) |
+| Colaboraciones en la aplicación | DOM, Firebase Authentication y Firestore (colección de usuarios). |
+| Entradas | Cuentas existentes, rol, usuario y contraseña. |
+| Salidas | Booleanos y correo `@burger.local`. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-10-gestionar-usuarios.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU10-01 / CA01 | permite como máximo una cuenta por rol | Sin usuarios, cajera existente y rol admin | Permite rol libre; bloquea duplicado y admin | Cajera libre → `true`; cajera ocupada y admin → `false`. | Aprobada |
-| CP-HU10-02 / CA03 | acepta usuarios de 4 a 20 caracteres alfanuméricos | Usuarios de 4 y 20 caracteres | Ambos son válidos | 4 y 20 caracteres → `true`. | Aprobada |
-| CP-HU10-03 / CA03 | rechaza longitud, espacios y caracteres especiales | Usuario de 3, con espacio y con símbolo | Rechaza los tres | Los tres identificadores dieron `false`. | Aprobada |
-| CP-HU10-04 / CA03 | exige contraseña mínima de seis caracteres | Contraseñas de 6 y 5 caracteres | Acepta 6 y rechaza 5 | 6 → `true`; 5 → `false`. | Aprobada |
-| CP-HU10-05 / CA05 | genera el correo corporativo | Usuario Cajera1 | Genera cajera1@burger.local | `cajera1@burger.local` | Aprobada |
-| CP-HU10-06 / CA09 | rechaza recuperación propia para usuario operativo | Usuario cocina1 | No permite recuperación propia | `false` para cocina1. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU10-01 | CA01 | permite como máximo una cuenta por rol | Sin usuarios, cajera existente y rol admin | Permite rol libre; bloquea duplicado y admin | Cajera libre → `true`; cajera ocupada y admin → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU10-02 | CA03 | acepta usuarios de 4 a 20 caracteres alfanuméricos | Usuarios de 4 y 20 caracteres | Ambos son válidos | 4 y 20 caracteres → `true`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU10-03 | CA03 | rechaza longitud, espacios y caracteres especiales | Usuario de 3, con espacio y con símbolo | Rechaza los tres | Los tres identificadores dieron `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU10-04 | CA03 | exige contraseña mínima de seis caracteres | Contraseñas de 6 y 5 caracteres | Acepta 6 y rechaza 5 | 6 → `true`; 5 → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU10-05 | CA05 | genera el correo corporativo | Usuario Cajera1 | Genera cajera1@burger.local | `cajera1@burger.local` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU10-06 | CA09 | rechaza recuperación propia para usuario operativo | Usuario cocina1 | No permite recuperación propia | `false` para cocina1. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
 
 ## HU-11: Gestionar productos
 
@@ -510,17 +704,29 @@ Como administrador, quiero crear, modificar y eliminar los productos del menú, 
 | CA08 | **Historial intacto:** eliminar un producto no elimina ni modifica los pedidos ya registrados que lo incluyen. | Requiere interfaz/integración |
 | CA09 | **Reportes por identificador:** los reportes de ventas por producto agrupan por el identificador interno, no por el nombre, de modo que un producto renombrado sigue contándose como uno solo. | Unitaria parcial · interfaz pendiente |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/admin-rules.js`: `validarProducto`, `normalizarNombreProducto` |
+| Responsabilidades | Validar nombre, precio y tipo; detectar nombres duplicados. |
+| Código equivalente en la aplicación publicada | `public/shared/db.js` (`crearProducto`, `actualizarProducto`, `eliminarProducto`), `public/shared/utils.js` (`normalizarTipo`) y `public/admin/productos.js` |
+| Colaboraciones en la aplicación | DOM y Firestore (catálogo). |
+| Entradas | Nombre, precio, tipo, identificador y productos existentes. |
+| Salidas | Resultado de validación con lista de errores; nombre normalizado. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-11-gestionar-productos.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU11-01 / CA01 | acepta nombre, precio positivo y tipo permitido | Hamburguesa, S/15, Con preparación | Producto válido | `valido = true`, lista de errores vacía. | Aprobada |
-| CP-HU11-02 / CA01 | rechaza precio no positivo y tipo desconocido | Precio 0 y tipo Otro | Reporta precio y tipo inválidos | `PRECIO_INVALIDO` y `TIPO_INVALIDO` | Aprobada |
-| CP-HU11-03 / CA02 | detecta nombres duplicados sin distinguir espacios o mayúsculas | Nombre existente con mayúsculas y espacios distintos | Detecta nombre duplicado | `NOMBRE_DUPLICADO`; nombre normalizado «hamburguesa royal». | Aprobada |
-| CP-HU11-04 / CA04 | permite editar el mismo producto | Edición del mismo ID con nuevo precio | No se considera duplicado de sí mismo | `valido = true` para el mismo ID. | Aprobada |
-| CP-HU11-05 / CA01 | solo admite los dos tipos definidos | Servicio inmediato e Inventario | Acepta el tipo definido y rechaza el desconocido | Servicio inmediato → `true`; Inventario → `false`. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU11-01 | CA01 | acepta nombre, precio positivo y tipo permitido | Hamburguesa, S/15, Con preparación | Producto válido | `valido = true`, lista de errores vacía. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU11-02 | CA01 | rechaza precio no positivo y tipo desconocido | Precio 0 y tipo Otro | Reporta precio y tipo inválidos | `PRECIO_INVALIDO` y `TIPO_INVALIDO` | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-06) |
+| CP-HU11-03 | CA02 | detecta nombres duplicados sin distinguir espacios o mayúsculas | Nombre existente con mayúsculas y espacios distintos | Detecta nombre duplicado | `NOMBRE_DUPLICADO`; nombre normalizado «hamburguesa royal». | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-07) |
+| CP-HU11-04 | CA04 | permite editar el mismo producto | Edición del mismo ID con nuevo precio | No se considera duplicado de sí mismo | `valido = true` para el mismo ID. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU11-05 | CA01 | solo admite los dos tipos definidos | Servicio inmediato e Inventario | Acepta el tipo definido y rechaza el desconocido | Servicio inmediato → `true`; Inventario → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-08) |
 
 ## HU-12: Consultar ganancias e incidencias
 
@@ -554,16 +760,28 @@ Como administrador, quiero consultar las ganancias del negocio en un rango de fe
 | CA13 | **Solo administrador:** únicamente el rol administrador accede a este módulo. | Requiere interfaz/integración |
 | CA14 | **Sin exportación:** el sistema no ofrece exportar esta información a otros formatos; toda la consulta se realiza dentro del sistema. | Requiere interfaz/integración |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/admin-rules.js`: `rangoFechasValido`, `calcularResumenVentas`, `resumenMotivos` |
+| Responsabilidades | Validar el rango de fechas, calcular ventas, pagos por modalidad, ventas por producto, neto y resumen de motivos. |
+| Código equivalente en la aplicación publicada | `public/admin/reportes.js` |
+| Colaboraciones en la aplicación | DOM, Firestore (pedidos, devoluciones y catálogo del rango). |
+| Entradas | Fechas, pedidos y devoluciones. |
+| Salidas | Booleano y objetos de resumen. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-12-reportes.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU12-01 / CA01 | valida rangos cronológicos | Rango 01–27 y rango 27–01 | Acepta el cronológico y rechaza el invertido | 01–27 → `true`; 27–01 → `false`. | Aprobada |
-| CP-HU12-02 / CA04 y CA05 | calcula ventas y modalidades, excluyendo el costo de reposición | Venta Efectivo S/30, híbrida S/20 y reposición S/0 | Ventas S/50 y desglose 30/10/10/0 | S/ 50 brutos: Efectivo 30, Yape 10, Plin 10, Transferencia 0. | Aprobada |
-| CP-HU12-03 / CA06 y CA07 | agrupa productos y resta reembolsos procesados | Reembolso procesado S/15 y ventas S/50 | Neto S/35; producto p1 con 2 unidades y S/30 vendidos | S/ 35 netos; p1 acumuló 2 unidades y S/ 30. | Aprobada |
-| CP-HU12-04 / CA11 | resume la cantidad de incidencias por motivo | Dos incidencias Producto incorrecto y una Otro | Resumen 2 y 1 | Producto incorrecto → 2; Otro → 1. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU12-01 | CA01 | valida rangos cronológicos | Rango 01–27 y rango 27–01 | Acepta el cronológico y rechaza el invertido | 01–27 → `true`; 27–01 → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU12-02 | CA04 y CA05 | calcula ventas y modalidades, excluyendo el costo de reposición | Venta Efectivo S/30, híbrida S/20 y reposición S/0 | Ventas S/50 y desglose 30/10/10/0 | S/ 50 brutos: Efectivo 30, Yape 10, Plin 10, Transferencia 0. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU12-03 | CA06 y CA07 | agrupa productos y resta reembolsos procesados | Reembolso procesado S/15 y ventas S/50 | Neto S/35; producto p1 con 2 unidades y S/30 vendidos | S/ 35 netos; p1 acumuló 2 unidades y S/ 30. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-09) |
+| CP-HU12-04 | CA11 | resume la cantidad de incidencias por motivo | Dos incidencias Producto incorrecto y una Otro | Resumen 2 y 1 | Producto incorrecto → 2; Otro → 1. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
 
 ## HU-13: Iniciar Sesión
 
@@ -593,22 +811,34 @@ Como usuario del sistema (administrador, cajera o cocina), quiero iniciar sesió
 | CA09 | **Sesión única por cuenta:** cada cuenta (administrador, cajera o cocina) solo puede tener una sesión activa a la vez. Si se inicia sesión en un nuevo dispositivo, la sesión activa en el dispositivo anterior se cierra automáticamente. | Unitaria parcial · interfaz pendiente |
 | CA10 | **Intentos fallidos sin bloqueo:** el sistema no bloquea la cuenta tras varios intentos fallidos, dado el alcance académico del proyecto. | Requiere interfaz/integración |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/auth-rules.js`: `normalizarIdentificador`, `mensajeErrorLogin`, `rutaInicialRol`, `rolPermitido`, `sesionSigueVigente` |
+| Responsabilidades | Normalizar el identificador, dar un mensaje genérico, resolver la ruta y los permisos por rol, decidir la vigencia de la sesión. |
+| Código equivalente en la aplicación publicada | `public/shared/auth.js` (`login`, `requireAuth`) y `public/login/login.js` |
+| Colaboraciones en la aplicación | DOM, Firebase Authentication, Firestore (rol de cuentas operativas) y `sessionStorage`. |
+| Entradas | Identificador, rol, permisos y tokens de sesión. |
+| Salidas | Correo normalizado, mensaje, ruta, booleanos. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-13-iniciar-sesion.test.js)
 
-> **Nota sobre CA08 y CA09:** CP-HU13-07 y CP-HU13-08 verifican la regla de vigencia por token del módulo `public/shared/auth-rules.js`. La aplicación publicada (rama `main`) no usa ese módulo ni registra un token por sesión, por lo que la sesión única entre dispositivos (CA09) no está confirmada en la aplicación.
+> **Nota sobre CA08 y CA09:** CP-HU13-07 y CP-HU13-08 verifican una regla de token de sesión que no existe en la aplicación publicada (ver D-10, D-11 y DC-05). La sesión única entre dispositivos (CA09) no está implementada en `main`.
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU13-01 / CA02 | conserva el correo válido del administrador | ADMIN@empresa.pe | Normaliza correo y reconoce administrador | `admin@empresa.pe`, identificador válido y `esAdmin = true`. | Aprobada |
-| CP-HU13-02 / CA03 | normaliza usuario operativo al dominio corporativo | Cajera01 y cajera01@burger.local | Normaliza ambos al correo corporativo | Cajera01 produjo `cajera01@burger.local`; el identificador completo también fue válido. | Aprobada |
-| CP-HU13-03 / CA04 | rechaza identificador vacío o inválido | Vacío y abc | Rechaza identificadores inválidos | Ambos dieron `false`. | Aprobada |
-| CP-HU13-04 / CA04 y CA05 | usan un mensaje genérico | Cualquier credencial incorrecta | Mensaje único Credenciales inválidas | La función devolvió «Credenciales inválidas.». | Aprobada |
-| CP-HU13-05 / CA06 | redirige cada rol a su pantalla | Roles admin, cajera y cocina | Devuelve la ruta principal de cada rol | Rutas `../admin/index.html`, `../cajera/registrar-pedido.html` y `../cocina/pedidos.html`. | Aprobada |
-| CP-HU13-06 / CA07 | restringe funciones por rol | Cajera frente a permisos cajera/admin | Permite su rol y bloquea otro | Permiso cajera → `true`; permiso admin → `false`. | Aprobada |
-| CP-HU13-07 / CA08 | mantiene una sesión activa con token coincidente | Token abc registrado y actual | Sesión vigente | Vigencia `true`. | Aprobada |
-| CP-HU13-08 / CA09 | invalida la sesión anterior cuando cambia el token | Token anterior frente a token nuevo | Invalida la sesión anterior | Vigencia `false`. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU13-01 | CA02 | conserva el correo válido del administrador | ADMIN@empresa.pe | Normaliza correo y reconoce administrador | `admin@empresa.pe`, identificador válido y `esAdmin = true`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU13-02 | CA03 | normaliza usuario operativo al dominio corporativo | Cajera01 y cajera01@burger.local | Normaliza ambos al correo corporativo | Cajera01 produjo `cajera01@burger.local`; el identificador completo también fue válido. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU13-03 | CA04 | rechaza identificador vacío o inválido | Vacío y abc | Rechaza identificadores inválidos | Ambos dieron `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU13-04 | CA04 y CA05 | usan un mensaje genérico | Cualquier credencial incorrecta | Mensaje único Credenciales inválidas | La función devolvió «Credenciales inválidas.». | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU13-05 | CA06 | redirige cada rol a su pantalla | Roles admin, cajera y cocina | Devuelve la ruta principal de cada rol | Rutas `../admin/index.html`, `../cajera/registrar-pedido.html` y `../cocina/pedidos.html`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU13-06 | CA07 | restringe funciones por rol | Cajera frente a permisos cajera/admin | Permite su rol y bloquea otro | Permiso cajera → `true`; permiso admin → `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU13-07 | CA08 | mantiene una sesión activa con token coincidente | Token abc registrado y actual | Sesión vigente | Vigencia `true`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-10) |
+| CP-HU13-08 | CA09 | invalida la sesión anterior cuando cambia el token | Token anterior frente a token nuevo | Invalida la sesión anterior | Vigencia `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-11) |
 
 ## HU-14: Cerrar Sesión
 
@@ -633,16 +863,29 @@ Como usuario del sistema (administrador, cajera o cocina), quiero cerrar mi sesi
 | CA04 | **Acceso bloqueado tras el cierre:** una vez cerrada la sesión, el sistema no permite volver a ninguna pantalla protegida sin iniciar sesión nuevamente (por ejemplo, usando el botón "atrás" del navegador). | Unitaria parcial · interfaz pendiente |
 | CA05 | **No afecta otras sesiones:** cerrar sesión en un dispositivo no tiene efecto sobre las sesiones de los otros roles; cada cuenta gestiona su propia sesión de forma independiente. | Unitaria parcial · interfaz pendiente |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/auth-rules.js`: `sesionSigueVigente` |
+| Responsabilidades | Decidir si una sesión sigue vigente según su token. |
+| Código equivalente en la aplicación publicada | `public/shared/auth.js` (`logout`, `requireAuth`) |
+| Colaboraciones en la aplicación | Firebase Authentication, `sessionStorage` y navegación del navegador. |
+| Entradas | Token actual y token registrado. |
+| Salidas | Booleano de vigencia. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-14-cerrar-sesion.test.js)
 
-> **Nota:** CP-HU14-01 y CP-HU14-02 usan la misma regla de token que HU-13/CA09. Confirmar CA04 (volver con «atrás» después de cerrar sesión) y CA05 requiere probarlo en el navegador con la aplicación publicada.
+> **Nota:** CP-HU14-01 y CP-HU14-02 usan la misma regla de token que HU-13/CA09, que no existe en `main` (ver D-12 y D-13). Confirmar CA04 (volver con «atrás» después de cerrar sesión) y CA05 requiere una prueba en el navegador.
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU14-01 / CA04 | una sesión sin token deja de ser válida | Token actual vacío y registrado abc | Sesión inválida | Vigencia `false` con token vacío. | Aprobada |
-| CP-HU14-02 / CA05 | el cierre de una cuenta no invalida otra sesión | Cajera sin token y cocina con token coincidente | Cierra cajera sin afectar cocina | Cajera → `false`; cocina → `true`. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU14-01 | CA04 | una sesión sin token deja de ser válida | Token actual vacío y registrado abc | Sesión inválida | Vigencia `false` con token vacío. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-12) |
+| CP-HU14-02 | CA05 | el cierre de una cuenta no invalida otra sesión | Cajera sin token y cocina con token coincidente | Cierra cajera sin afectar cocina | Cajera → `false`; cocina → `true`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-13) |
+| INT-HU14-CA02-01 | CA02 | cerrar sesión desde caja | Cuenta de cajera; botón «Cerrar Sesión» | Vuelve al formulario de inicio de sesión | Pendiente de ejecución | NO EJECUTADO | Interfaz | Playwright | Pendiente de definir | Pendiente | No aplica |
 
 ## HU-15: Recuperar Contraseña (Admin)
 
@@ -669,14 +912,26 @@ Como administrador, quiero recuperar el acceso a mi cuenta cuando olvide mi cont
 | CA06 | **Cierre de sesiones anteriores:** al restablecer la contraseña, cualquier sesión activa previa del administrador se cierra, en línea con la regla de sesión única (HU-13, CA09). | Requiere interfaz/integración |
 | CA07 | **Sin esta opción para cajera y cocina:** como sus cuentas no tienen correo asociado, no cuentan con esta función; si olvidan su contraseña, el administrador elimina y recrea su cuenta (ver HU-10). | Unitaria parcial · interfaz pendiente |
 
-### Resultados de pruebas
+### Unidad o componente
+
+| Campo | Valor |
+|---|---|
+| Módulo y funciones probadas | `public/shared/auth-rules.js`: `puedeRecuperarPassword` |
+| Responsabilidades | Decidir si se ofrece la recuperación de contraseña según el identificador. |
+| Código equivalente en la aplicación publicada | `public/login/login.js` |
+| Colaboraciones en la aplicación | DOM y Firebase Authentication (`sendPasswordResetEmail`). |
+| Entradas | Identificador ingresado. |
+| Salidas | Booleano. |
+| Tipo de prueba ejecutada | Unitaria sobre el módulo de reglas. La aplicación publicada no importa este módulo. |
+
+### Casos de prueba
 
 [Ver las pruebas de esta historia](../tests/hu-15-recuperar-password.test.js)
 
-| ID / CA | Caso de prueba | Descripción y datos de prueba | Resultado esperado | Resultado obtenido | Estado |
-|---|---|---|---|---|---|
-| CP-HU15-01 / CA01 | permite mostrar recuperación al correo del administrador | admin@empresa.pe | Permite recuperación | Elegibilidad `true`. | Aprobada |
-| CP-HU15-02 / CA07 | no permite recuperación a cajera ni cocina | cajera01 y cocina01@burger.local | No permite recuperación | Ambos identificadores dieron `false`. | Aprobada |
+| ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo | Herramienta | Entorno | Evidencia | Correspondencia con `main` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CP-HU15-01 | CA01 | permite mostrar recuperación al correo del administrador | admin@empresa.pe | Permite recuperación | Elegibilidad `true`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Equivalente |
+| CP-HU15-02 | CA07 | no permite recuperación a cajera ni cocina | cajera01 y cocina01@burger.local | No permite recuperación | Ambos identificadores dieron `false`. | PASS | Unitaria (módulo de reglas) | Vitest 5.1.2 | Local | [Log](evidencias/unitarias/vitest-salida.log) · [JSON](evidencias/unitarias/vitest-resultados.json) | Difiere (D-14) |
 
 ## Tarjetas de responsabilidades y colaboraciones
 
@@ -716,6 +971,6 @@ Como administrador, quiero recuperar el acceso a mi cuenta cuando olvide mi cont
 |---|---|
 | Validar rangos y resumir ventas, pagos, productos, devoluciones y motivos. | Pedido e Incidencia. |
 
-## Correspondencia entre documentación y código
+## Trazabilidad entre informe y código de prueba
 
-Cada caso usa el mismo identificador en este documento y en Vitest. Por ejemplo, `CP-HU01-03` puede buscarse directamente en `tests/hu-01-registrar-pedido.test.js`.
+Cada caso usa el mismo identificador en este documento y en Vitest. Por ejemplo, `CP-HU01-03` puede buscarse directamente en `tests/hu-01-registrar-pedido.test.js`. Los casos `INT-` están descritos en `GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`.
