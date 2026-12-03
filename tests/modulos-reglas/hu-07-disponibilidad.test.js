@@ -1,6 +1,6 @@
 // Pruebas sobre los módulos de reglas public/shared/*-rules.js. La aplicación
 // publicada NO importa estos módulos: sus casos se conservan porque
-// se comportan igual que el código de main (ver Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md).
+// se comportan igual que el código de main (ver Documentacion/ANEXO_AUDITORIA_PRUEBAS.md).
 import { describe, expect, it } from 'vitest';
 import { alternarDisponibilidad } from '../../public/shared/cocina-rules.js';
 
