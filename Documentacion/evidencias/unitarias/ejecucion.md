@@ -2,34 +2,35 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha y hora | 2026-12-03 10:12:48 -0500 |
+| Fecha y hora | 2026-12-03 11:15:43 -0500 |
 | Rama | `pruebas-unitarias` |
-| Commit probado | `b19b377` |
-| Entorno | Local (contenedor Linux), sin navegador ni Firebase |
+| Commit probado | `f48fe7b` |
+| Código de la aplicación (`public/`) | Idéntico a `main` (`4ca2a77`) salvo los 7 módulos `*-rules.js` agregados, que la aplicación no importa |
+| Entorno | Local (contenedor Linux), sin navegador ni conexión a Firebase |
 | Node.js | v22.23.5 |
 | npm | 10.9.9 |
-| Vitest | vitest/5.1.2 linux-x64 node-v22.23.5 |
+| Vitest | 5.1.2 |
 | Comando | `npx vitest run --reporter=verbose --reporter=json --outputFile.json=Documentacion/evidencias/unitarias/vitest-resultados.json` |
 | Salida en consola | [vitest-salida.log](vitest-salida.log) |
 | Reporte JSON | [vitest-resultados.json](vitest-resultados.json) |
+| Verificación de que las pruebas detectan fallos | [verificacion-mutaciones.md](verificacion-mutaciones.md) |
 
 ## Resultado de la ejecución
 
-| Indicador | Valor |
-|---|---:|
-| Archivos de prueba | 15 |
-| Casos ejecutados | 88 |
-| PASS | 88 |
-| FAIL | 0 |
-| Omitidos | 0 |
+| Grupo | Carpeta | Archivos | Casos | PASS | FAIL |
+|---|---|---:|---:|---:|---:|
+| Código real de la aplicación | `tests/codigo-real/` | 13 | 48 | 48 | 0 |
+| Módulos de reglas | `tests/modulos-reglas/` | 14 | 74 | 74 | 0 |
+| **Total** | | **27** | **122** | **122** | **0** |
 
-Los valores provienen de `vitest-resultados.json` (`numTotalTests`, `numPassedTests`, `numFailedTests`, `numPendingTests`).
+Los totales provienen de `vitest-resultados.json` (`numTotalTests`, `numPassedTests`, `numFailedTests`).
 
 ## Alcance de esta evidencia
 
-Las pruebas importan los módulos `public/shared/*-rules.js` de esta rama. La aplicación publicada (rama `main`, commit `4ca2a77`) no importa esos módulos, por lo que esta ejecución **no** es evidencia del comportamiento del código desplegado. Ver la sección «Correspondencia con el código desplegado» en `CASOS_DE_PRUEBA_CA_15_HU.md`.
+- **`tests/codigo-real/`** importa `public/shared/utils.js`, `db.js` y `auth.js`, los mismos archivos que carga la página publicada. Firebase se reemplaza por un sustituto en memoria (`tests/soporte/firebase-falso.js`) para no tocar datos reales; por eso estas pruebas verifican la lógica de esas funciones, no la conexión con Firebase.
+- **`tests/modulos-reglas/`** importa `public/shared/*-rules.js`. La página publicada no usa esos módulos; sus 74 casos se conservaron porque, según la comparación manual, se comportan igual que el código de `main`.
 
-Para repetir la ejecución en Windows (PowerShell), desde la raíz del repositorio:
+## Repetir la ejecución (PowerShell)
 
 ```powershell
 node -v; npm -v

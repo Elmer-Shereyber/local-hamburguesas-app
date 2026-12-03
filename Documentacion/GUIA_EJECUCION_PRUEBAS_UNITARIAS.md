@@ -16,13 +16,17 @@ La página publicada en Netlify (https://local-burguer.netlify.app) se genera de
 
 | Archivo o carpeta | Para qué sirve |
 |---|---|
-| `tests/` | Las 15 suites de Vitest, una por HU (88 casos). |
-| `Documentacion/` | Este documento y el informe `CASOS_DE_PRUEBA_CA_15_HU.md`. |
+| `tests/codigo-real/` | 13 suites (48 casos) que importan el código real de la aplicación: `public/shared/utils.js`, `db.js` y `auth.js`. |
+| `tests/modulos-reglas/` | 14 suites (74 casos) sobre los módulos `*-rules.js`, que la página no usa. Se conservan los casos que se comportan igual que `main`. |
+| `tests/soporte/` y `vitest.config.js` | Firebase en memoria y sustitutos de `sessionStorage` y `window.location`, usados solo por las pruebas. |
+| `Documentacion/` | Este documento, el informe `CASOS_DE_PRUEBA_CA_15_HU.md` y la carpeta `evidencias/`. |
 | `package.json` y `package-lock.json` | Declaran Vitest para instalarlo con npm. |
 | `public/shared/*-rules.js` (7 módulos) | Reglas de negocio que importan las pruebas: `admin`, `auth`, `cocina`, `comprobante`, `consulta-pedidos`, `incidencia` y `pedido`. |
 | `.gitignore` | Evita subir `node_modules/` y reportes de pruebas. |
 
-Ningún archivo existente de la aplicación (`auth.js`, `db.js`, `firebase-config.js`, páginas HTML, estilos) se modifica, y ninguna página importa los módulos `*-rules.js`. Por eso esta rama no cambia el comportamiento ni la apariencia de la página publicada, y las pruebas no leen ni escriben datos en Firebase.
+Ningún archivo existente de la aplicación (`auth.js`, `db.js`, `firebase-config.js`, páginas HTML, estilos) se modifica, y ninguna página importa los módulos `*-rules.js`. Por eso esta rama no cambia el comportamiento ni la apariencia de la página publicada.
+
+Las pruebas de `tests/codigo-real/` sí ejecutan el código de la página. Las páginas importan Firebase desde la CDN de Google; durante las pruebas, `vitest.config.js` redirige esos imports a `tests/soporte/firebase-falso.js`, una base de datos en memoria. Así se ejecutan las funciones reales sin conectarse a Firebase y sin leer ni escribir datos reales.
 
 Esta rama reemplaza a la rama anterior `pruebas-unitarias-guiadas`, que además modificaba código de la aplicación (sesiones, transacciones, emuladores y estilos).
 
@@ -56,8 +60,15 @@ npm test -- --run
 Resultado de referencia:
 
 ```text
-Test Files  15 passed (15)
-Tests       88 passed (88)
+Test Files  27 passed (27)
+Tests       122 passed (122)
+```
+
+Para ejecutar solo un grupo:
+
+```powershell
+npx vitest run tests/codigo-real
+npx vitest run tests/modulos-reglas
 ```
 
 ## Ejecutar en modo interactivo
@@ -87,23 +98,30 @@ Al instalar `@vitest/ui`, npm lo agrega a `package.json` y `package-lock.json` l
 
 ## Ejecutar una HU específica
 
-Ejemplo para HU-01:
+Ejemplo para HU-11 (código real y módulo de reglas):
 
 ```powershell
-npx vitest run tests/hu-01-registrar-pedido.test.js
+npx vitest run tests/codigo-real/hu-11-gestionar-productos.test.js tests/modulos-reglas/hu-11-gestionar-productos.test.js
 ```
 
 ## Estructura
 
 ```text
 tests/
-├── hu-01-registrar-pedido.test.js
-├── hu-02-emitir-comprobante.test.js
-├── ...
-└── hu-15-recuperar-password.test.js
+├── codigo-real/          # importan public/shared/utils.js, db.js y auth.js
+│   ├── hu-02-emitir-comprobante.test.js
+│   ├── ...
+│   └── hu-14-cerrar-sesion.test.js
+├── modulos-reglas/       # importan public/shared/*-rules.js
+│   ├── hu-01-registrar-pedido.test.js
+│   ├── ...
+│   └── hu-15-recuperar-password.test.js
+└── soporte/
+    ├── firebase-falso.js
+    └── navegador-falso.js
 ```
 
-Cada HU tiene un archivo propio. El nombre de cada prueba comienza con el identificador usado en `CASOS_DE_PRUEBA_CA_15_HU.md`:
+Cada HU tiene un archivo propio en cada grupo (HU-01 y HU-15 no tienen archivo en `codigo-real/` porque su lógica está dentro de la pantalla). El nombre de cada prueba comienza con el identificador usado en `CASOS_DE_PRUEBA_CA_15_HU.md`:
 
 ```javascript
 it('CP-HU01-03 | CA03 acepta cantidades 1 y 10, pero rechaza 0 y 11', () => {
@@ -141,7 +159,7 @@ En casos simples, Arrange y Act pueden escribirse directamente dentro del `expec
 
 ## Cómo se construyó la suite
 
-La especificación se tomó de las cinco épicas de esta carpeta. Para cada HU se leyó el enunciado de sus CA, se identificó qué decisión toma el código y se eligieron entradas capaces de distinguir una implementación correcta de una incorrecta. Cada archivo de Vitest agrupa una historia con `describe`; cada `it` conserva el ID del caso y su CA. Las funciones se importan de los módulos de reglas `public/shared/*-rules.js`. Esos módulos reproducen las reglas de negocio, pero la aplicación publicada no los importa; cada pantalla aplica su propia versión.
+La especificación se tomó de las cinco épicas de esta carpeta. Para cada HU se leyó el enunciado de sus CA, se identificó qué decisión toma el código y se eligieron entradas capaces de distinguir una implementación correcta de una incorrecta. Cada archivo de Vitest agrupa una historia con `describe`; cada `it` conserva el ID del caso y su CA. Las pruebas de `tests/codigo-real/` importan las funciones que usa la página (`utils.js`, `db.js`, `auth.js`). Para comprobar que pueden fallar, se alteraron ocho líneas del código real, una por vez, y en cada caso falló la prueba correspondiente ([verificación](evidencias/unitarias/verificacion-mutaciones.md)). Las de `tests/modulos-reglas/` importan los módulos `*-rules.js`, que reproducen reglas escritas dentro de las pantallas; la página no los importa.
 
 **Selección de datos de frontera.** El criterio CA03 de [HU-01 · Registrar pedido](1_Gestionar_Pedidos.md) admite de 1 a 10 unidades por producto. Una implementación que usara `cantidad < 10` aceptaría 5 pero rechazaría 10. Para detectar errores en ambos extremos se eligieron 0, 1, 10 y 11.
 
@@ -152,10 +170,10 @@ La especificación se tomó de las cinco épicas de esta carpeta. Para cada HU s
 | 10 | `true` | Se excluyó el máximo permitido |
 | 11 | `false` | Se admitió una cantidad superior al máximo |
 
-Busca `CP-HU01-03` en [la prueba de HU-01](../tests/hu-01-registrar-pedido.test.js). Cada número es la entrada, la llamada a la función es la acción y `toBe` compara la salida con la predicción escrita antes de ejecutar. Para ver esa prueba por nombre:
+Busca `CP-HU01-03` en [la prueba de HU-01](../tests/modulos-reglas/hu-01-registrar-pedido.test.js). Cada número es la entrada, la llamada a la función es la acción y `toBe` compara la salida con la predicción escrita antes de ejecutar. Para ver esa prueba por nombre:
 
 ```powershell
-npx vitest run tests/hu-01-registrar-pedido.test.js -t CP-HU01-03 --reporter=verbose
+npx vitest run tests/modulos-reglas/hu-01-registrar-pedido.test.js -t CP-HU01-03 --reporter=verbose
 ```
 
 ## Procedimiento de verificación en el entorno desplegado
@@ -193,11 +211,11 @@ Para repetir este flujo de forma automatizada, reproduce esas acciones con dos c
 **Herramienta:** Vitest.  
 **Entorno:** Node.js local, desde la raíz del repositorio.
 
-Esta variante de `CP-HU01-03` muestra cómo comparar entradas y salidas en el mismo orden. La ruta de importación corresponde a un archivo ubicado en `tests/`. El [archivo de HU-01](../tests/hu-01-registrar-pedido.test.js) comprueba cada cantidad por separado. En la variante siguiente, la posición de cada valor booleano identifica la entrada que lo produjo.
+Esta variante de `CP-HU01-03` muestra cómo comparar entradas y salidas en el mismo orden. La ruta de importación corresponde a un archivo ubicado en `tests/modulos-reglas/`. El [archivo de HU-01](../tests/modulos-reglas/hu-01-registrar-pedido.test.js) comprueba cada cantidad por separado. En la variante siguiente, la posición de cada valor booleano identifica la entrada que lo produjo.
 
 ```javascript
 import { describe, expect, it } from 'vitest';
-import { esCantidadValida } from '../public/shared/pedido-rules.js';
+import { esCantidadValida } from '../../public/shared/pedido-rules.js';
 
 describe('HU-01 · Cantidad por producto', () => {
   it('CP-HU01-03 | CA03 comprueba ambos bordes', () => {
@@ -297,31 +315,34 @@ Si termina con `1 passed`, registra el comprobante de prueba, el commit desplega
 
 **Cómo adaptarlo al siguiente criterio.** Para HU-08/CA07 prepara un pedido *Listo*, localízalo en ambas sesiones y comprueba primero que la tarjeta existe en cocina. Desde la fila de caja pulsa `.confirmar-entrega`. La aserción final debe comprobar que la tarjeta de **ese pedido** desaparece de cocina. Conserva dos sesiones, cambia la acción y escribe el resultado que exige ese CA.
 
-### Ejemplo 3 · HU-01/CA07 · Distinguir las dos condiciones del pago híbrido
+### Ejemplo 3 · HU-11/CA03 · Probar el código real con Firebase simulado
 
-**Tipo de prueba:** Unitaria de regla de negocio.  
-**Herramienta:** Vitest.  
+**Tipo de prueba:** Unitaria sobre el código real.  
+**Herramienta:** Vitest con `tests/soporte/firebase-falso.js`.  
 **Entorno:** Node.js local, desde la raíz del repositorio.
 
-Para un pedido de S/ 15 se exigen dos medios de pago y una suma exacta. Conviene cambiar una condición a la vez. Con S/ 15 en efectivo la suma es correcta, pero falta el segundo medio. Con S/ 10 en efectivo y S/ 4 en Yape están ambos medios, pero falta un sol.
-
-Este bloque muestra otra forma de escribir el caso existente `CP-HU01-07`. Para reproducir el caso registrado se puede ejecutar directamente el archivo indicado debajo.
+`crearProducto` está en `public/shared/db.js` y es la misma función que usa la pantalla de productos del administrador. Guarda el producto en Firestore, así que la prueba prepara una base en memoria, llama a la función y lee lo que quedó guardado. Ningún dato llega a Firebase.
 
 ```javascript
-import { expect, it } from 'vitest';
-import { esPagoHibridoValido } from '../public/shared/pedido-rules.js';
+import { beforeEach, expect, it } from 'vitest';
+import { crearProducto } from '../../public/shared/db.js';
+import { leer, reiniciarFirebaseFalso } from '../soporte/firebase-falso.js';
 
-it('CP-HU01-07 | exige dos medios y el importe exacto', () => {
-  const total = 15;
-  expect(esPagoHibridoValido(total, { efectivo: 10, yape: 5 })).toBe(true);
-  expect(esPagoHibridoValido(total, { efectivo: 15 })).toBe(false);
-  expect(esPagoHibridoValido(total, { efectivo: 10, yape: 4 })).toBe(false);
+beforeEach(() => reiniciarFirebaseFalso());
+
+it('CP-HU11-07 | CA01 y CA03 crea el producto con su tipo y Disponible por defecto', async () => {
+  const creado = await crearProducto({ nombre: '  Papas fritas ', precio: '7.5', tipo: 'servicio inmediato' });
+  expect(leer('productos', creado.id)).toMatchObject({
+    nombre: 'Papas fritas', precio: 7.5, tipo: 'Servicio inmediato', disponible: true
+  });
 });
 ```
 
 ```powershell
-npm test -- --run tests/hu-01-registrar-pedido.test.js -t CP-HU01-07
+npx vitest run tests/codigo-real/hu-11-gestionar-productos.test.js -t CP-HU11-07
 ```
+
+Para ver que la prueba depende del código real, cambia temporalmente `disponible: true` por `disponible: false` en `crearProducto` (`public/shared/db.js`), vuelve a ejecutar y observa el FAIL. Después restaura el archivo con `git checkout -- public/shared/db.js`.
 
 ### Ejemplo 4 · HU-04/CA01 · Preparar un producto con historial
 
@@ -333,7 +354,7 @@ El pedido contiene tres hamburguesas y una ya fue repuesta. Quedan dos unidades 
 
 ```javascript
 import { expect, it } from 'vitest';
-import { unidadesReclamables, cantidadReclamoValida } from '../public/shared/incidencia-rules.js';
+import { unidadesReclamables, cantidadReclamoValida } from '../../public/shared/incidencia-rules.js';
 
 it('CP-HU04-02 | descuenta la reposición anterior', () => {
   const producto = {
@@ -348,7 +369,7 @@ it('CP-HU04-02 | descuenta la reposición anterior', () => {
 ```
 
 ```powershell
-npm test -- --run tests/hu-04-registrar-reposicion.test.js -t CP-HU04-02
+npm test -- --run tests/modulos-reglas/hu-04-registrar-reposicion.test.js -t CP-HU04-02
 ```
 
 Una variante para practicar consiste en cambiar las unidades devueltas de cero a uno. Antes de ejecutar, calcular cuántas quedan y escribir el nuevo resultado esperado. El estado del pedido entregado se comprueba por separado en `CP-HU04-01`.
@@ -384,13 +405,15 @@ npx playwright test cocina-caja.spec.cjs --grep INT-HU14-CA02-01 --headed --repo
 |---|---|---|---|
 | INT-HU14-CA02-01 | Un clic en «Cerrar Sesión» desde caja devuelve al formulario de ingreso. | Pendiente de ejecución en el entorno académico. | Pendiente |
 
-Al ejecutarlo, sustituir el texto pendiente por la ruta y el control observados. Si falla, anotar la primera aserción que falló y conservar la salida. Una redirección correcta con el formulario ausente también merece registrarse. Los ejemplos 3 y 4 explican casos incluidos en las 88 pruebas unitarias. El ejemplo 5 tiene su propio registro de interfaz.
+Al ejecutarlo, sustituir el texto pendiente por la ruta y el control observados. Si falla, anotar la primera aserción que falló y conservar la salida. Una redirección correcta con el formulario ausente también merece registrarse. Los ejemplos 3 y 4 explican casos incluidos en las 122 pruebas unitarias. El ejemplo 5 tiene su propio registro de interfaz.
 
 ## Documentos y archivos de referencia
 
 - `Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md`: historias, CA, casos, datos y resultados.
 - `Documentacion/GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`: comandos y explicación.
-- `tests/hu-XX-*.test.js`: automatización en Vitest.
+- `tests/codigo-real/hu-XX-*.test.js`: pruebas unitarias sobre el código real de la aplicación.
+- `tests/modulos-reglas/hu-XX-*.test.js`: pruebas unitarias sobre los módulos de reglas.
+- `tests/soporte/`: Firebase simulado y sustitutos del navegador para las pruebas.
 - `public/shared/*-rules.js`: reglas de negocio que importan las pruebas.
 - `Documentacion/evidencias/unitarias/`: registro de la última ejecución (`ejecucion.md`), salida de consola (`vitest-salida.log`) y reporte JSON (`vitest-resultados.json`).
 
