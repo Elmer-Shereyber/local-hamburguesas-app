@@ -4,7 +4,7 @@ import {
     getDevolucionesRango, 
     getProductos 
 } from '../shared/db.js';
-import { formatCurrency, formatDateTime, normalizarTipo, showAlert } from '../shared/utils.js';
+import { formatCurrency, formatDateTime, normalizarTipo, showAlert, escapeHtml } from '../shared/utils.js';
 
 // Restringir módulo exclusivamente al Administrador
 requireAuth('admin');
@@ -342,7 +342,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const cliente = (p.datosCliente?.nombre || p.datosCliente?.razonSocial || p.cliente || '').toLowerCase();
             const doc = (p.datosCliente?.documento || p.datosCliente?.ruc || '').toLowerCase();
             const comp = String(p.comprobante || '').toLowerCase();
-            return cod.includes(termLimpio) || cliente.includes(termino) || doc.includes(termino) || comp.includes(termino);
+            const descPago = String(p.descripcionPago || '').toLowerCase();
+            return cod.includes(termLimpio) || cliente.includes(termino) || doc.includes(termino) || comp.includes(termino) || descPago.includes(termino);
         });
 
         if (filtrados.length === 0) {
@@ -517,14 +518,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 <!-- Datos del cliente y productos -->
                 <div style="font-size:0.88rem; color:var(--text-main); line-height:1.5;">
-                    <div><strong>Cliente:</strong> ${clienteNom}${clienteDocStr}</div>
+                    <div><strong>Cliente:</strong> ${escapeHtml(clienteNom)}${escapeHtml(clienteDocStr)}</div>
                     <div style="margin-top:0.35rem;">
                         <strong style="color:var(--text-muted); font-size:0.8rem; text-transform:uppercase;">Productos:</strong>
                         <div style="margin-top:0.2rem;">${prodsHtml}</div>
                     </div>
-                    ${p.observacion || p.nota ? `
-                        <div style="margin-top:0.35rem; font-size:0.82rem; color:#64748B;">
-                            📝 <strong>Nota de caja:</strong> <em>${p.observacion || p.nota}</em>
+                    ${p.descripcionPago ? `
+                        <div style="margin-top:0.45rem; padding:0.45rem 0.65rem; background:#EFF6FF; border-left:3px solid #2563EB; border-radius:4px; font-size:0.83rem; color:#1E3A8A; word-break:break-word; overflow-wrap:anywhere;">
+                            💳 <strong>Descripción del pago:</strong> ${escapeHtml(p.descripcionPago)}
+                        </div>
+                    ` : ''}
+                    ${(p.detalle || p.observacion || p.nota) ? `
+                        <div style="margin-top:0.35rem; font-size:0.82rem; color:#64748B; word-break:break-word; overflow-wrap:anywhere;">
+                            📝 <strong>Detalle del pedido:</strong> <em>${escapeHtml(p.detalle || p.observacion || p.nota)}</em>
                         </div>
                     ` : ''}
                 </div>

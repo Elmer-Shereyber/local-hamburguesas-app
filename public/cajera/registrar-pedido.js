@@ -15,6 +15,9 @@ window.addEventListener('pageshow', (event) => {
 });
 
 document.addEventListener('DOMContentLoaded', async () => {
+    const MAX_CANTIDAD_PRODUCTO = 20;
+    const MAX_DESCRIPCION_PAGO = 300;
+
     const productosGrid = document.getElementById('productos-grid');
     const carritoContainer = document.getElementById('carrito-container');
     const totalMontoSpan = document.getElementById('total-monto');
@@ -23,9 +26,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     const hibridoContainer = document.getElementById('hibrido-container');
     const detallePedido = document.getElementById('detalle-pedido');
     const detalleCounter = document.getElementById('detalle-counter');
+    const descripcionPagoContainer = document.getElementById('descripcion-pago-container');
+    const descripcionPago = document.getElementById('descripcion-pago');
+    const descripcionPagoCounter = document.getElementById('descripcion-pago-counter');
 
     detallePedido.addEventListener('input', () => {
         detalleCounter.textContent = detallePedido.value.length;
+    });
+
+    descripcionPago.addEventListener('input', () => {
+        if (descripcionPago.value.length > MAX_DESCRIPCION_PAGO) {
+            descripcionPago.value = descripcionPago.value.slice(0, MAX_DESCRIPCION_PAGO);
+        }
+        descripcionPagoCounter.textContent = descripcionPago.value.length;
     });
 
     let productos = [];
@@ -73,8 +86,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     function agregarAlCarrito(producto) {
         const item = carrito.find(i => i.producto.id === producto.id);
         if (item) {
-            if (item.cantidad < 10) item.cantidad++;
-            else showAlert("La cantidad máxima por producto es 10.");
+            if (item.cantidad < MAX_CANTIDAD_PRODUCTO) item.cantidad++;
+            else showAlert(`La cantidad máxima por producto es ${MAX_CANTIDAD_PRODUCTO}.`);
         } else {
             carrito.push({ producto, cantidad: 1 });
         }
@@ -90,10 +103,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const item = carrito.find(i => i.producto.id === productoId);
         if (item) {
             const nuevaCat = item.cantidad + delta;
-            if (nuevaCat > 0 && nuevaCat <= 10) {
+            if (nuevaCat > 0 && nuevaCat <= MAX_CANTIDAD_PRODUCTO) {
                 item.cantidad = nuevaCat;
-            } else if (nuevaCat > 10) {
-                showAlert("La cantidad máxima por producto es 10.");
+            } else if (nuevaCat > MAX_CANTIDAD_PRODUCTO) {
+                showAlert(`La cantidad máxima por producto es ${MAX_CANTIDAD_PRODUCTO}.`);
                 return;
             } else if (nuevaCat === 0) {
                 quitarDelCarrito(productoId);
@@ -153,11 +166,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    const placeholdersPago = {
+        'Efectivo': 'Ej. Pagó con billete de S/ 100, vuelto entregado...',
+        'Yape': 'Ej. Yape a nombre de Juan Pérez, N° operación 123456...',
+        'Plin': 'Ej. Plin desde número 987654321, titular María López...',
+        'Transferencia': 'Ej. Transferencia BCP, N° operación 00451289...',
+        'Híbrido': 'Ej. Yape de tercero (titular Ana Ruiz) + efectivo exacto...'
+    };
+
     modalidadPago.addEventListener('change', () => {
-        if (modalidadPago.value === 'Híbrido') {
-            hibridoContainer.style.display = 'block';
+        const mod = modalidadPago.value;
+        hibridoContainer.style.display = mod === 'Híbrido' ? 'block' : 'none';
+
+        if (mod) {
+            descripcionPagoContainer.style.display = 'block';
+            descripcionPago.placeholder = placeholdersPago[mod] || 'Ej. Titular del pago, N° de operación o detalle del cobro...';
         } else {
-            hibridoContainer.style.display = 'none';
+            descripcionPagoContainer.style.display = 'none';
         }
         validarFormulario();
     });
@@ -286,6 +311,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             total: total,
             detalle: detallePedido.value.trim(),
             modalidadPago: modalidadPago.value,
+            descripcionPago: modalidadPago.value ? descripcionPago.value.trim() : '',
             pagoHibridoEfectivo,
             pagoHibridoYape,
             pagoHibridoPlin,

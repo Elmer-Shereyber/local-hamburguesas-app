@@ -7,7 +7,7 @@ import {
     registrarReposicion, 
     solicitarDevolucion 
 } from '../shared/db.js';
-import { formatCurrency, formatDateTime, getBadgeClass, showAlert } from '../shared/utils.js';
+import { formatCurrency, formatDateTime, getBadgeClass, showAlert, escapeHtml } from '../shared/utils.js';
 
 requireAuth('cajera');
 
@@ -336,7 +336,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <strong>Fecha/Hora:</strong> ${formatDateTime(pedido.fechaRegistro?.toDate())}<br>
                 <strong>Modalidad de Pago:</strong> ${pedido.modalidadPago || 'N/A'}<br>
                 <strong>Estado:</strong> ${estadoBadge}
-                ${pedido.detalle ? `<br><div style="margin-top:0.35rem; word-break:break-word; overflow-wrap:anywhere;"><strong>Detalle:</strong> <em>${pedido.detalle}</em></div>` : ''}
+                ${pedido.descripcionPago ? `<br><div style="margin-top:0.35rem; word-break:break-word; overflow-wrap:anywhere;"><strong>Desc. Pago:</strong> <em>${escapeHtml(pedido.descripcionPago)}</em></div>` : ''}
+                ${pedido.detalle ? `<br><div style="margin-top:0.35rem; word-break:break-word; overflow-wrap:anywhere;"><strong>Detalle:</strong> <em>${escapeHtml(pedido.detalle)}</em></div>` : ''}
                 ${pedido.observacionReposicion ? `<br><div style="margin-top:0.35rem; word-break:break-word; overflow-wrap:anywhere;"><strong>Obs. Reposición:</strong> <em>${pedido.observacionReposicion}</em></div>` : ''}
             </div>
             

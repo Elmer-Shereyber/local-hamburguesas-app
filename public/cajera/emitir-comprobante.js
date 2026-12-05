@@ -50,6 +50,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     modalidadSpan.textContent = pedido.modalidadPago;
     productosDiv.innerHTML = pedido.productos.map(p => `${p.cantidad}x ${p.nombre}`).join('<br>');
 
+    const resumenDescPago = document.getElementById('resumen-descripcion-pago');
+    if (resumenDescPago && pedido.descripcionPago) {
+        resumenDescPago.textContent = `Desc. pago: ${pedido.descripcionPago}`;
+        resumenDescPago.style.display = 'block';
+    }
+
     // Regla de negocio: Boleta simple hasta S/ 700
     if (pedido.total > 700) {
         tipoBoletaSelect.querySelector('option[value="simple"]').disabled = true;

@@ -111,3 +111,16 @@ export function normalizarTipo(tipo) {
     }
     return 'Con preparación';
 }
+
+/**
+ * Escapa caracteres HTML especiales para evitar inyección al interpolar texto del usuario
+ */
+export function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}

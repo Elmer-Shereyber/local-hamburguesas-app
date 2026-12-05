@@ -23,14 +23,15 @@ Permitir que la cajera registre y consulte los pedidos realizados por los client
 
 - **CA01. Selección de productos:** el sistema muestra el listado completo de productos con su disponibilidad. Solo los productos disponibles pueden seleccionarse; los no disponibles se muestran deshabilitados.
 - **CA02. Mínimo de productos:** el pedido debe tener al menos 1 producto.
-- **CA03. Cantidad por producto:** cada producto debe tener una cantidad entre 1 y 10.
-- **CA04. Detalle opcional:** la cajera puede añadir un detalle general del pedido (opcional, máximo 50 caracteres).
+- **CA03. Cantidad por producto:** cada producto debe tener una cantidad entre 1 y 20.
+- **CA04. Detalle opcional del pedido:** la cajera puede añadir un detalle general del pedido (opcional, máximo 300 caracteres con contador en tiempo real).
 - **CA05. Cálculo del total:** el sistema calcula automáticamente el total según los productos y cantidades seleccionados.
 - **CA06. Modalidad de pago:** la cajera selecciona una sola modalidad: Efectivo, Yape, Plin, Transferencia o Híbrido.
 - **CA07. Pago híbrido:** si la modalidad es Híbrido, la cajera digita el monto correspondiente a cada modalidad usada. El sistema valida que la suma sea igual al total antes de continuar.
-- **CA08. Sin verificación externa:** el sistema no confirma que el pago se haya recibido realmente (no valida transferencias, Yape o Plin); solo registra la modalidad declarada por la cajera.
-- **CA09. Registro completo:** el pedido solo se registra cuando todos los campos obligatorios están completos.
-- **CA10. Resultado del registro:** al registrarse, el pedido queda con su total y modalidad de pago definidos, listo para emitir su comprobante (ver HU-02). El pedido aún no es visible para el área de cocina.
+- **CA08. Descripción opcional del pago:** al seleccionar cualquier modalidad de pago (Efectivo, Yape, Plin, Transferencia o Híbrido), se habilita un campo adicional independiente del detalle del pedido para ingresar una observación sobre el pago (opcional, máximo 300 caracteres con contador visible en tiempo real), el cual queda registrado para consulta del administrador en el módulo de Ganancias.
+- **CA09. Sin verificación externa:** el sistema no confirma que el pago se haya recibido realmente (no valida transferencias, Yape o Plin); solo registra la modalidad declarada por la cajera.
+- **CA10. Registro completo:** el pedido solo se registra cuando todos los campos obligatorios están completos.
+- **CA11. Resultado del registro:** al registrarse, el pedido queda con su total y modalidad de pago definidos, listo para emitir su comprobante (ver HU-02). El pedido aún no es visible para el área de cocina.
 
 ---
 
