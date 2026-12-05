@@ -847,7 +847,8 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (pedido.datosCliente.nombre && pedido.datosCliente.nombre.toUpperCase() !== 'PÚBLICO GENERAL' && (pedido.datosCliente.documento || pedido.datosCliente.numeroDocumento)) {
                 nombreAutocompletado = pedido.datosCliente.nombre;
                 esBloqueado = true;
-                tipoOrigen = 'Boleta con DNI';
+                const docTipoLabel = pedido.datosCliente.tipoDocumentoLabel || pedido.datosCliente.tipoDocumento || 'DNI';
+                tipoOrigen = `Boleta con ${docTipoLabel}`;
             }
         }
 

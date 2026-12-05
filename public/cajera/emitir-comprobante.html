@@ -52,24 +52,44 @@
             <!-- Formularios Boleta -->
             <div id="panel-boleta">
                 <div class="form-group">
-                    <label>Tipo de Boleta</label>
+                    <label for="tipo-boleta">Modalidad de Boleta</label>
                     <select id="tipo-boleta">
-                        <option value="con-dni">Boleta con DNI</option>
-                        <option value="simple">Boleta simple (Sin DNI)</option>
+                        <option value="con-dni">Boleta con identificación (DNI / CE / Pasaporte)</option>
+                        <option value="simple">Boleta sin identificación (Público general)</option>
                     </select>
+                    <small id="boleta-monto-aviso" style="display: none; color: #B45309; font-weight: 600; margin-top: 0.35rem; font-size: 0.8rem;">
+                        ⚠️ El monto supera S/ 700.00: es obligatorio identificar al comprador.
+                    </small>
                 </div>
 
-                <div id="panel-dni" class="form-group">
-                    <label for="dni-cliente">DNI del Cliente</label>
-                    <div class="d-flex gap-1">
-                        <input type="text" id="dni-cliente" maxlength="8" placeholder="Ingrese 8 dígitos">
-                        <button type="button" id="btn-buscar-dni" class="btn btn-secondary">Buscar</button>
+                <div id="panel-identificacion-boleta">
+                    <div class="form-group">
+                        <label for="tipo-documento-boleta">Tipo de Documento</label>
+                        <select id="tipo-documento-boleta">
+                            <option value="DNI">DNI (8 dígitos - consulta automática)</option>
+                            <option value="CE">Carné de extranjería (hasta 12 caracteres)</option>
+                            <option value="PASAPORTE">Pasaporte (hasta 12 caracteres)</option>
+                        </select>
                     </div>
-                </div>
 
-                <div id="panel-nombre-dni" class="form-group">
-                    <label for="nombre-cliente">Nombre Completo</label>
-                    <input type="text" id="nombre-cliente" disabled placeholder="Se autocompletará">
+                    <div id="panel-dni" class="form-group">
+                        <label id="label-doc-cliente" for="dni-cliente">DNI del Cliente</label>
+                        <div class="d-flex gap-1">
+                            <input type="text" id="dni-cliente" maxlength="8" placeholder="Ingrese 8 dígitos" autocomplete="off">
+                            <button type="button" id="btn-buscar-dni" class="btn btn-secondary">Buscar</button>
+                        </div>
+                        <small id="doc-hint" style="display: block; color: var(--text-muted); font-size: 0.78rem; margin-top: 0.25rem;">
+                            Al ingresar los 8 dígitos se consultará automáticamente en RENIEC/SUNAT.
+                        </small>
+                    </div>
+
+                    <div id="panel-nombre-dni" class="form-group">
+                        <label id="label-nombre-cliente" for="nombre-cliente">Apellidos y Nombres</label>
+                        <input type="text" id="nombre-cliente" maxlength="200" disabled placeholder="Se autocompletará" autocomplete="off">
+                        <small id="nombre-hint" style="display: none; color: var(--text-muted); font-size: 0.78rem; margin-top: 0.25rem;">
+                            Ingrese apellidos y nombres tal como figuran en el documento (<span id="nombre-counter">0</span> / 200 caracteres).
+                        </small>
+                    </div>
                 </div>
             </div>
 

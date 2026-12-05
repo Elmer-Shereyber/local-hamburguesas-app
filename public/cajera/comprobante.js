@@ -1,6 +1,6 @@
 import { requireAuth } from '../shared/auth.js';
 import { getPedidoById, getConfiguracion } from '../shared/db.js';
-import { formatCurrency, formatDateTime, numeroALetras } from '../shared/utils.js';
+import { formatCurrency, formatDateTime, numeroALetras, escapeHtml } from '../shared/utils.js';
 
 requireAuth(['cajera', 'admin']);
 
@@ -102,11 +102,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
                 <div class="divider"></div>
             `;
-        } else if (cliente && cliente.documento) {
+        } else if (cliente && (cliente.documento || cliente.numeroDocumento)) {
+            const docLabel = cliente.tipoDocumento === 'CE'
+                ? 'C.E.'
+                : (cliente.tipoDocumento === 'PASAPORTE' ? 'PASAPORTE' : (cliente.tipoDocumentoLabel || cliente.tipoDocumento || 'DNI'));
+            const docNum = cliente.documento || cliente.numeroDocumento;
             html += `
                 <div class="mb-1">
-                    <div><span class="bold">Cliente:</span> ${cliente.nombre}</div>
-                    <div><span class="bold">DNI:</span> ${cliente.documento}</div>
+                    <div><span class="bold">Cliente:</span> ${escapeHtml(cliente.nombre)}</div>
+                    <div><span class="bold">${escapeHtml(docLabel)}:</span> ${escapeHtml(docNum)}</div>
                 </div>
                 <div class="divider"></div>
             `;

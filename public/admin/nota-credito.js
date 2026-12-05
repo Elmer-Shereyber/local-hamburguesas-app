@@ -123,7 +123,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             docNumElem.textContent = datosCliOrig.ruc || datosCliOrig.documento || '---';
         } else if (datosCliOrig && (datosCliOrig.documento || datosCliOrig.numeroDocumento)) {
             nombreClienteElem.textContent = datosCliOrig.nombre || 'CLIENTE';
-            docLabelElem.textContent = 'DNI';
+            const docLabelNC = datosCliOrig.tipoDocumento === 'CE'
+                ? 'CARNÉ DE EXTRANJERÍA'
+                : (datosCliOrig.tipoDocumento === 'PASAPORTE' ? 'PASAPORTE' : (datosCliOrig.tipoDocumentoLabel || datosCliOrig.tipoDocumento || 'DNI'));
+            docLabelElem.textContent = docLabelNC.toUpperCase();
             docNumElem.textContent = datosCliOrig.documento || datosCliOrig.numeroDocumento;
         } else {
             // Boleta emitida a cliente anónimo (sin DNI en la boleta original)
@@ -205,7 +208,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             igv: igv.toFixed(2),
             total: total.toFixed(2),
             fecha: fEmisionYMD,
-            tipoDocCliente: esFactura ? '6' : (datosCliOrig?.documento ? '1' : '-'),
+            tipoDocCliente: esFactura ? '6' : (datosCliOrig?.codigoTipoDocumentoSunat || (datosCliOrig?.documento ? '1' : '-')),
             numDocCliente: esFactura ? (datosCliOrig?.ruc || '00000000000') : (datosCliOrig?.documento || '00000000')
         });
     }

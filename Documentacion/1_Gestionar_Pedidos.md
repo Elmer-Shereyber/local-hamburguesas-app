@@ -55,11 +55,14 @@ Permitir que la cajera registre y consulte los pedidos realizados por los client
 
 #### Boleta
 
-- **CA04. Dos variantes de boleta:** al elegir Boleta, la cajera selecciona entre **Boleta con DNI** o **Boleta simple** (sin datos del cliente).
-- **CA05. Boleta simple disponible solo hasta S/ 700:** la opción "Boleta simple" solo está habilitada si el total del pedido es igual o menor a S/ 700. Al elegirla, el comprobante se emite sin nombre ni documento del cliente.
-- **CA06. Boleta con DNI obligatoria sobre S/ 700:** si el total supera S/ 700, la opción "Boleta simple" no está disponible; el sistema obliga a elegir "Boleta con DNI".
-- **CA07. Validación del DNI:** al elegir "Boleta con DNI" (por obligación o por elección voluntaria del cliente aun con monto menor a S/ 700), el sistema solicita el DNI, lo valida con RENIEC/SUNAT y autocompleta el nombre, no editable.
-- **CA08. Importe único, sin desglose:** en ambas variantes, la boleta muestra el detalle de productos con cantidad y precio unitario, y un importe total único que ya incluye todos los tributos. No se discrimina el IGV.
+- **CA04. Dos variantes de boleta:** al elegir Boleta, la cajera selecciona entre **Boleta con identificación** o **Boleta sin identificación** (sin datos del cliente).
+- **CA05. Boleta sin identificación disponible solo hasta S/ 700:** la opción "Boleta sin identificación (Público general)" solo está habilitada si el total del pedido es igual o menor a S/ 700. Al elegirla, el comprobante se emite sin nombre ni documento del cliente.
+- **CA06. Boleta con identificación obligatoria sobre S/ 700:** si el total supera S/ 700, la opción "Boleta sin identificación" no está disponible; el sistema exige identificar al comprador antes de emitir la boleta.
+- **CA07. Tipos de documento y validación en Boleta con identificación:** al elegir "Boleta con identificación" (por obligación sobre S/ 700 o a solicitud del cliente en montos menores o iguales), la cajera selecciona el tipo de documento y cumple sus reglas SUNAT:
+  - **DNI (Cód. SUNAT 1):** numérico de exactamente 8 dígitos; al completar los 8 dígitos (o pulsar Buscar), el sistema consulta automáticamente en RENIEC/SUNAT y autocompleta los nombres y apellidos (no editables).
+  - **Carné de extranjería (Cód. SUNAT 4):** texto en mayúsculas de longitud variable de 1 a 12 caracteres (letras, números y guion `-`, sin espacios), con ingreso manual de apellidos y nombres tal como aparecen en el documento (hasta 200 caracteres).
+  - **Pasaporte (Cód. SUNAT 7):** texto en mayúsculas de longitud variable de 1 a 12 caracteres (solo letras y números, sin espacios ni guiones), con ingreso manual de apellidos y nombres tal como aparecen en el documento (hasta 200 caracteres).
+- **CA08. Importe único, sin desglose:** en todas las variantes de boleta, el comprobante muestra el detalle de productos con cantidad y precio unitario, y un importe total único que ya incluye todos los tributos. No se discrimina el IGV.
 
 #### Factura
 

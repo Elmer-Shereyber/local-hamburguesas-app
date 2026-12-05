@@ -359,7 +359,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             const numComp = p.comprobante || `B001-${codLimpio}`;
             const clienteNom = p.datosCliente?.nombre || p.datosCliente?.razonSocial || p.cliente || 'Público General';
             const clienteDoc = p.datosCliente?.documento || p.datosCliente?.ruc;
-            const clienteDocStr = clienteDoc ? ` (${p.tipoComprobante === 'Factura' ? 'RUC' : 'DNI'}: ${clienteDoc})` : '';
+            const docLabel = p.tipoComprobante === 'Factura'
+                ? 'RUC'
+                : (p.datosCliente?.tipoDocumento === 'CE'
+                    ? 'C.E.'
+                    : (p.datosCliente?.tipoDocumento === 'PASAPORTE' ? 'Pasaporte' : (p.datosCliente?.tipoDocumentoLabel || p.datosCliente?.tipoDocumento || 'DNI')));
+            const clienteDocStr = clienteDoc ? ` (${docLabel}: ${clienteDoc})` : '';
 
             // Estado del pedido
             let estadoBadge = '';
