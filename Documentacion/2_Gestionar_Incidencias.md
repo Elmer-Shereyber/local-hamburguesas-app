@@ -76,7 +76,7 @@ Permitir registrar y resolver los reclamos sobre pedidos ya entregados, ya sea m
 #### Procesamiento
 
 - **CA03. Registrar el procesamiento:** el administrador realiza la devolución fuera del sistema y luego la registra adjuntando el comprobante de la transacción (un archivo, en formato PDF o imagen).
-- **CA04. Comprobante obligatorio:** el sistema no permite marcar la solicitud como procesada sin un archivo adjunto.
+- **CA04. Comprobante obligatorio y seguridad de archivo:** el sistema no permite marcar la solicitud como procesada sin un archivo adjunto válido. Únicamente se admite **un solo archivo** en formato imagen (**JPG, PNG o WebP**) o **PDF** con un tamaño máximo de **800 KB**, validando extensión, tipo MIME y firma binaria real para rechazar ejecutables, comprimidos, ofimática u otros formatos no autorizados.
 - **CA05. Sin verificación externa:** el sistema no valida el contenido del archivo ni se conecta a ninguna entidad bancaria; solo lo almacena como respaldo.
 - **CA06. Cambio de estado:** al registrar el procesamiento, la solicitud pasa de *Solicitada* a *Procesada*, con la fecha y hora del registro.
 - **CA07. Canal real y corrección de datos de destino:** el administrador puede acordar con el cliente cambiar el canal de reembolso (Yape, Plin o Transferencia bancaria) o corregir errores de tipeo en el número de cuenta, CCI o teléfono ingresados en caja (validando longitud y formato numérico en tiempo real: 9 dígitos para Yape/Plin, 10 a 20 dígitos para número de cuenta y 20 dígitos para CCI). El sistema conserva los datos de destino originales registrados en caja para fines de auditoría y trazabilidad contable.

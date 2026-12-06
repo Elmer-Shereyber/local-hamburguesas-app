@@ -323,18 +323,18 @@
                 <div class="form-group mb-1">
                     <label><strong>Adjuntar Comprobante de la Transacción * (Obligatorio)</strong></label>
                     <p style="margin:0 0 0.5rem 0; font-size:0.8rem; color:var(--text-muted);">
-                        Sube la captura de Yape/Plin o voucher de transferencia bancaria (JPG, PNG o PDF máx 800 KB).
+                        Sube la captura de Yape/Plin o voucher de transferencia bancaria (JPG, PNG, WebP o PDF, máx. 800 KB).
                     </p>
 
-                    <input type="file" id="input-archivo-comprobante" accept="image/*,application/pdf" style="display:none;" required>
+                    <input type="file" id="input-archivo-comprobante" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" style="display:none;" required>
                     
                     <div class="upload-dropzone" id="dropzone-comprobante">
                         <div style="font-size:2rem; margin-bottom:0.35rem;">📎</div>
                         <div style="font-weight:600; color:var(--text-main); font-size:0.92rem;">
-                            Haz clic o arrastra aquí el comprobante de depósito
+                            Haz clic o arrastra aquí un único comprobante de depósito
                         </div>
                         <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">
-                            Formatos: JPG, PNG, WebP o PDF
+                            Solo 1 archivo: JPG, PNG, WebP o PDF (máx. 800 KB)
                         </div>
                     </div>
 

@@ -657,32 +657,119 @@ document.addEventListener('DOMContentLoaded', () => {
     dropzoneComprobante.addEventListener('drop', (e) => {
         e.preventDefault();
         dropzoneComprobante.classList.remove('dragover');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-            manejarArchivoSeleccionado(e.dataTransfer.files[0]);
+        const files = e.dataTransfer.files;
+        if (!files || files.length === 0) return;
+        if (files.length > 1) {
+            showAlert("Solo se permite adjuntar un único comprobante a la vez.");
+            return;
         }
+        manejarArchivoSeleccionado(files[0]);
     });
 
     inputArchivoComprobante.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-            manejarArchivoSeleccionado(e.target.files[0]);
+        const files = e.target.files;
+        if (!files || files.length === 0) return;
+        if (files.length > 1) {
+            showAlert("Solo se permite adjuntar un único comprobante a la vez.");
+            inputArchivoComprobante.value = '';
+            return;
         }
+        manejarArchivoSeleccionado(files[0]);
     });
 
-    btnRemoverArchivo.addEventListener('click', () => {
+    function limpiarArchivoSeleccionado() {
         inputArchivoComprobante.value = '';
         comprobanteProcesado = null;
         dropzoneComprobante.style.display = 'block';
         uploadPreviewBox.style.display = 'none';
-        btnConfirmarProcesar.disabled = true;
-    });
+        previewImg.src = '';
+        previewImg.style.display = 'none';
+        previewPdfIcon.style.display = 'none';
+        validarFormularioProcesar();
+    }
+
+    btnRemoverArchivo.addEventListener('click', limpiarArchivoSeleccionado);
+
+    const MAX_COMPROBANTE_BYTES = 800 * 1024; // 800 KB máximo permitido
+    const EXTENSIONES_PERMITIDAS = new Set(['jpg', 'jpeg', 'png', 'webp', 'pdf']);
+    const MIMES_IMAGEN_PERMITIDOS = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
+    /**
+     * Verifica extensión, MIME, tamaño máximo (800 KB) y firma binaria real (magic bytes)
+     * para impedir archivos ejecutables, comprimidos, ofimática o con extensión falseada.
+     */
+    async function validarArchivoComprobanteSeguro(file) {
+        if (!file) throw new Error("No se seleccionó ningún archivo.");
+
+        const nombre = (file.name || '').trim();
+        const ultimaPosicionPunto = nombre.lastIndexOf('.');
+        const extension = ultimaPosicionPunto > 0 ? nombre.slice(ultimaPosicionPunto + 1).toLowerCase() : '';
+
+        if (!EXTENSIONES_PERMITIDAS.has(extension)) {
+            throw new Error(
+                `Archivo no permitido (${extension ? '.' + extension : 'sin extensión'}). Solo se aceptan imágenes (JPG, PNG, WebP) o documentos PDF.`
+            );
+        }
+
+        const esExtPdf = extension === 'pdf';
+        const mime = (file.type || '').toLowerCase();
+
+        if (esExtPdf) {
+            if (mime && mime !== 'application/pdf') {
+                throw new Error("El archivo .pdf no tiene un tipo MIME válido de PDF.");
+            }
+        } else {
+            if (mime && !MIMES_IMAGEN_PERMITIDOS.has(mime)) {
+                throw new Error("Tipo de imagen no permitido. Solo se aceptan imágenes JPG, PNG o WebP.");
+            }
+        }
+
+        if (file.size <= 0) {
+            throw new Error("El archivo seleccionado está vacío.");
+        }
+
+        if (file.size > MAX_COMPROBANTE_BYTES) {
+            const sizeKb = (file.size / 1024).toFixed(1);
+            throw new Error(`El archivo pesa ${sizeKb} KB y supera el límite máximo permitido de 800 KB.`);
+        }
+
+        // Inspección de firma binaria real (magic bytes) en los primeros 16 bytes
+        const headerBuffer = await file.slice(0, 16).arrayBuffer();
+        const bytes = new Uint8Array(headerBuffer);
+
+        if (esExtPdf) {
+            // PDF válido comienza con "%PDF-" (0x25 0x50 0x44 0x46 0x2D)
+            const headerAscii = String.fromCharCode(...bytes.slice(0, 5));
+            if (headerAscii !== '%PDF-') {
+                throw new Error("El archivo no es un documento PDF válido (firma binaria incorrecta).");
+            }
+        } else {
+            const esJpeg = bytes.length >= 3 && bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF;
+            const esPng = bytes.length >= 8 &&
+                bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47 &&
+                bytes[4] === 0x0D && bytes[5] === 0x0A && bytes[6] === 0x1A && bytes[7] === 0x0A;
+            const esWebp = bytes.length >= 12 &&
+                String.fromCharCode(...bytes.slice(0, 4)) === 'RIFF' &&
+                String.fromCharCode(...bytes.slice(8, 12)) === 'WEBP';
+
+            if (!esJpeg && !esPng && !esWebp) {
+                throw new Error("El contenido real del archivo no corresponde a una imagen válida (JPG, PNG o WebP).");
+            }
+        }
+
+        return esExtPdf ? 'pdf' : 'imagen';
+    }
 
     // Procesamiento y compresión en Base64 (0 costo, almacenamiento seguro en Firestore)
     async function manejarArchivoSeleccionado(file) {
         try {
             btnConfirmarProcesar.disabled = true;
+            btnConfirmarProcesar.textContent = 'Validando archivo...';
+
+            const tipoValidado = await validarArchivoComprobanteSeguro(file);
             btnConfirmarProcesar.textContent = 'Procesando archivo...';
 
-            const resultado = await comprimirYCodificarArchivo(file);
+            const resultado = await comprimirYCodificarArchivo(file, tipoValidado);
             comprobanteProcesado = resultado;
 
             // Mostrar vista previa
@@ -707,18 +794,16 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             console.error("Error al procesar archivo:", error);
             showAlert(error.message || "Error al procesar el archivo seleccionado.");
-            inputArchivoComprobante.value = '';
-            comprobanteProcesado = null;
-            btnConfirmarProcesar.disabled = true;
+            limpiarArchivoSeleccionado();
             btnConfirmarProcesar.textContent = '✅ Registrar Reembolso';
         }
     }
 
-    function comprimirYCodificarArchivo(file) {
+    function comprimirYCodificarArchivo(file, tipoValidado) {
         return new Promise((resolve, reject) => {
             if (!file) return reject(new Error("No se seleccionó ningún archivo."));
 
-            if (file.type.startsWith('image/')) {
+            if (tipoValidado === 'imagen') {
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const img = new Image();
@@ -745,26 +830,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
                         // Calidad JPEG 0.8 (aprox 40-80 KB)
                         const base64 = canvas.toDataURL('image/jpeg', 0.8);
+                        if (base64.length * 0.75 > MAX_COMPROBANTE_BYTES) {
+                            return reject(new Error("La imagen procesada supera el límite máximo permitido de 800 KB."));
+                        }
                         resolve({
                             dataUrl: base64,
                             nombre: file.name,
                             tipo: 'image/jpeg'
                         });
                     };
-                    img.onerror = () => reject(new Error("No se pudo cargar la imagen."));
+                    img.onerror = () => reject(new Error("La imagen está dañada o no se pudo decodificar."));
                     img.src = e.target.result;
                 };
                 reader.onerror = () => reject(new Error("Error al leer el archivo."));
                 reader.readAsDataURL(file);
 
-            } else if (file.type === 'application/pdf') {
-                if (file.size > 800 * 1024) {
-                    return reject(new Error("El archivo PDF supera el límite de 800 KB."));
+            } else if (tipoValidado === 'pdf') {
+                if (file.size > MAX_COMPROBANTE_BYTES) {
+                    return reject(new Error("El archivo PDF supera el límite máximo de 800 KB."));
                 }
                 const reader = new FileReader();
                 reader.onload = (e) => {
+                    const dataUrl = e.target.result;
+                    // Verificar que el texto Base64 no exceda el tope seguro de almacenamiento en Firestore (1 MiB/doc)
+                    if (dataUrl.length > 980 * 1024) {
+                        return reject(new Error("El archivo PDF codificado supera la capacidad segura de almacenamiento. Usa un PDF más ligero (máx. ~720 KB)."));
+                    }
                     resolve({
-                        dataUrl: e.target.result,
+                        dataUrl,
                         nombre: file.name,
                         tipo: 'application/pdf'
                     });
@@ -772,7 +865,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 reader.onerror = () => reject(new Error("Error al leer el archivo PDF."));
                 reader.readAsDataURL(file);
             } else {
-                reject(new Error("Formato no compatible. Por favor sube una imagen (JPG, PNG) o PDF."));
+                reject(new Error("Formato no compatible. Solo se permite una imagen (JPG, PNG, WebP) o PDF (máx. 800 KB)."));
             }
         });
     }
