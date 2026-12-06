@@ -185,10 +185,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <div class="text-left" style="font-size: 0.85rem; margin-top: 6px;">
                     SON: ${numeroALetras(pedido.total)}
                 </div>
-                <div class="divider"></div>
-                <div class="text-center" style="font-size: 0.8rem; margin-top: 6px;">
-                    COPIA SIN DERECHO A CRÉDITO FISCAL DEL IGV
-                </div>
             `;
         } else if (esReposicion) {
             html += `
