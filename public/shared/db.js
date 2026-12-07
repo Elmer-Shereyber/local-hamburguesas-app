@@ -457,6 +457,29 @@ export async function procesarDevolucion(devolucionId, { comprobanteArchivo, com
     const codigoTipoNotaCredito = esDevolucionTotal ? '06' : '07';
     const descripcionTipoNotaCredito = esDevolucionTotal ? '06 - DEVOLUCIÓN TOTAL' : '07 - DEVOLUCIÓN POR ÍTEM';
 
+    // Determinar si el administrador realmente modificó la modalidad o los datos de destino respecto a caja
+    const origMod = devolucion.modalidad || '';
+    const origDatos = devolucion.datosModalidad || {};
+    let datosModificadosPorAdmin = modalidadEfectiva !== origMod;
+
+    if (!datosModificadosPorAdmin && datosDestinoReal) {
+        if (modalidadEfectiva === 'Yape' || modalidadEfectiva === 'Plin') {
+            const telNuevo = (datosDestinoReal.telefono || '').trim();
+            const titNuevo = (datosDestinoReal.titular || '').trim();
+            const telOrig = (origDatos.telefono || '').trim();
+            const titOrig = (origDatos.titular || '').trim();
+            datosModificadosPorAdmin = telNuevo !== telOrig || titNuevo !== titOrig;
+        } else if (modalidadEfectiva === 'Transferencia') {
+            const ctaNueva = (datosDestinoReal.cuentaBancaria || '').trim();
+            const titNuevo = (datosDestinoReal.titular || '').trim();
+            const tipoNuevo = datosDestinoReal.tipoCuenta || 'cuenta';
+            const ctaOrig = (origDatos.cuentaBancaria || '').trim();
+            const titOrig = (origDatos.titular || '').trim();
+            const tipoOrig = origDatos.tipoCuenta || 'cuenta';
+            datosModificadosPorAdmin = ctaNueva !== ctaOrig || titNuevo !== titOrig || tipoNuevo !== tipoOrig;
+        }
+    }
+
     // 1. Actualizar la solicitud en la colección 'devoluciones'
     await updateDoc(devDoc, {
         estado: 'Procesada',
@@ -464,13 +487,14 @@ export async function procesarDevolucion(devolucionId, { comprobanteArchivo, com
         comprobanteArchivo: comprobanteArchivo || null,
         comprobanteNombre: comprobanteNombre || 'comprobante.jpg',
         comprobanteTipo: comprobanteTipo || 'image/jpeg',
+        modalidadOriginal: devolucion.modalidad || null,
         modalidadReal: modalidadEfectiva,
         modalidadEfectiva: modalidadEfectiva,
         destinoReal: destinoReal || (datosDestinoReal ? (datosDestinoReal.telefono || datosDestinoReal.cuentaBancaria) : null),
-        datosModalidadReal: datosDestinoReal || null,
+        datosModalidadReal: datosModificadosPorAdmin ? (datosDestinoReal || null) : null,
         datosModalidadOriginal: devolucion.datosModalidad || null,
         datosModalidad: datosDestinoReal ? { ...(devolucion.datosModalidad || {}), ...datosDestinoReal } : (devolucion.datosModalidad || {}),
-        datosModificadosPorAdmin: !!datosDestinoReal,
+        datosModificadosPorAdmin,
         // Datos de la Nota de Crédito Electrónica según Catálogo 09 SUNAT
         numeroNotaCredito,
         serieNotaCredito,
